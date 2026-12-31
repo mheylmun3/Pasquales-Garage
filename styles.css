@@ -4291,3 +4291,9 @@ body .recipe-drawer .recipe-card,
 @media (max-width: 390px) {
   .hero-copy .hero-tagline { flex-direction: column; align-items: center; }
 }
+
+/* Incoming shared recipes filter */
+.recipes-sort-bar { align-items: center; gap: .8rem; flex-wrap: wrap; }
+.shared-filter-btn { flex: 0 0 auto; white-space: nowrap; }
+.shared-filter-btn[aria-pressed="true"]::before { content: "✓ "; }
+@media (max-width: 420px) { .recipes-sort-bar { justify-content: center; padding-inline: .75rem; } .sort-inline { flex-wrap: wrap; } }

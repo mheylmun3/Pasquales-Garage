@@ -1,13 +1,19 @@
 const recipeGrid = document.getElementById("recipeGrid");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
+const sharedFilterBtn = document.getElementById("sharedFilterBtn");
 
 const categoryFilterButtons = document.querySelectorAll(
-  ".category-filter-btn"
+  ".all-recipes-category-buttons .category-filter-btn"
 );
 
 let allRecipes = [];
 let selectedCategory = "";
+let sharedOnly = false;
+
+function recipeMatchesSharing(recipe) {
+  return !sharedOnly || (recipe.isShared === true && recipe.kitchenId !== KITCHEN_ID);
+}
 
 function normalizeText(value) {
   return String(value || "")
@@ -126,7 +132,8 @@ function displayRecipes() {
   const filteredRecipes = allRecipes.filter(
     recipe =>
       recipeMatchesSearch(recipe, searchTerm) &&
-      recipeMatchesCategory(recipe)
+      recipeMatchesCategory(recipe) &&
+      recipeMatchesSharing(recipe)
   );
 
   const sortedRecipes = sortRecipes(
@@ -146,7 +153,9 @@ function displayRecipes() {
     emptyMessage.textContent =
       selectedCategory || searchTerm
         ? "No recipes match the selected filters."
-        : "No recipes found.";
+         : sharedOnly
+          ? "No recipes have been shared with you yet."
+          : "No recipes found.";
 
     recipeGrid.appendChild(emptyMessage);
     return;
@@ -216,6 +225,15 @@ if (searchInput) {
     "input",
     displayRecipes
   );
+}
+
+if (sharedFilterBtn) {
+  sharedFilterBtn.addEventListener("click", () => {
+    sharedOnly = !sharedOnly;
+    sharedFilterBtn.setAttribute("aria-pressed", String(sharedOnly));
+    sharedFilterBtn.classList.toggle("active", sharedOnly);
+    displayRecipes();
+  });
 }
 
 if (sortSelect) {
