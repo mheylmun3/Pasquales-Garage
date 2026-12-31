@@ -50,20 +50,23 @@
     started = true;
     fit();
     if (!active) return;
-    // A brief motor-like hesitation, a weighted start, a smooth lift and a
-    // gentle settle. The slats and the handle move together as one door.
-    const duration = 2350;
+    // A hand-lift motion: accelerate from the floor, ease down into a
+    // mid-travel regrip (46–54% raised), then accelerate again and settle
+    // gently at the top. Consecutive curves have similar endpoint speeds,
+    // so the door never jerks or comes to an artificial full stop.
+    const duration = 2550;
     try {
       opening = door.animate([
         { transform: "translateY(0)", offset: 0 },
-        { transform: "translateY(0)", offset: .13, easing: "cubic-bezier(.55,0,.85,.65)" },
-        { transform: "translateY(-8%)", offset: .26, easing: "linear" },
-        { transform: "translateY(-87%)", offset: .80, easing: "cubic-bezier(.16,.65,.35,1)" },
+        { transform: "translateY(0)", offset: .10, easing: "cubic-bezier(.32,0,.64,.94)" },
+        { transform: "translateY(-46%)", offset: .46, easing: "cubic-bezier(.333,.17,.667,.76)" },
+        { transform: "translateY(-54%)", offset: .64, easing: "cubic-bezier(.30,.062,.62,.911)" },
+        { transform: "translateY(-97%)", offset: .92, easing: "cubic-bezier(.28,.135,.64,1)" },
         { transform: "translateY(calc(-100% - 26px))", offset: 1 }
       ], { duration, fill: "both" });
       railAnimations = Array.from(rails, element => element.animate([
         { opacity: 1, offset: 0 },
-        { opacity: 1, offset: .81 },
+        { opacity: 1, offset: .87 },
         { opacity: 0, offset: 1 }
       ], { duration, fill: "both" }));
       opening.onfinish = stop;
