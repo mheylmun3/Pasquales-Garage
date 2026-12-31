@@ -46,7 +46,12 @@ let isSignedIn = false;
 let selectedCatalogItem = null;
 let ingredientCatalog = [];
 let currentGroceryList = [];
+const guestChecklistKey = KITCHEN_ID + ":guest-grocery-checklist-v1";
 let localCheckedState = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(guestChecklistKey) || "{}");
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) localCheckedState = saved;
+} catch (_) { /* Storage disabled; use in-memory checklist. */ }
 
 function normalizeName(value) {
   return String(value || "")
@@ -148,23 +153,7 @@ function handleGroceryAuthError(
 }
 
 async function refreshAuthState() {
-  try {
-    const { data, error } =
-      await supabaseClient.auth.getUser();
-
-    if (error) {
-      throw error;
-    }
-
-    isSignedIn = !!data.user;
-  } catch (error) {
-    console.error(
-      "Failed to get auth state:",
-      error
-    );
-
-    isSignedIn = false;
-  }
+  isSignedIn = !!(await getKitchenEditorUser());
 }
 
 async function loadIngredientCatalog() {
@@ -190,6 +179,7 @@ async function loadGroceryList() {
     currentGroceryList =
       await fetchGroceryListFromSupabase();
 
+    if (!isSignedIn) pruneLocalCheckedState();
     renderGroceryList();
   } catch (error) {
     console.error(
@@ -499,19 +489,37 @@ async function removeGroceryItem(
   }
 }
 
-function toggleLocalCheckedState(itemId) {
-  localCheckedState[itemId] =
-    !localCheckedState[itemId];
+function guestItemKey(item) {
+  // A changed quantity should not retain a stale checkmark.
+  return JSON.stringify([item.rowId, Number(item.quantityToBuy), item.unit]);
+}
 
+function saveLocalCheckedState() {
+  try { localStorage.setItem(guestChecklistKey, JSON.stringify(localCheckedState)); } catch (_) {}
+}
+
+function pruneLocalCheckedState() {
+  const keys = new Set(currentGroceryList.map(guestItemKey));
+  for (const key of Object.keys(localCheckedState)) {
+    if (!keys.has(key)) delete localCheckedState[key];
+  }
+  saveLocalCheckedState();
+}
+
+function toggleLocalCheckedState(itemId) {
+  const item = currentGroceryList.find(row => row.rowId === itemId);
+  if (!item) return;
+  localCheckedState[guestItemKey(item)] = !getItemCheckedState(item);
+  saveLocalCheckedState();
   renderGroceryList();
 }
 
 function getItemCheckedState(item) {
-  if (isSignedIn) {
-    return !!item.checked;
-  }
-
-  return !!localCheckedState[item.rowId];
+  if (isSignedIn) return !!item.checked;
+  const key = guestItemKey(item);
+  return Object.prototype.hasOwnProperty.call(localCheckedState, key)
+    ? localCheckedState[key] === true
+    : !!item.checked;
 }
 
 function getGroceryCategory(item) {
@@ -683,16 +691,15 @@ function createGroceryItemRow(item) {
     );
   } else {
     checkbox.addEventListener(
-      "click",
+      "change",
       event => {
-        event.stopPropagation();
-
         toggleLocalCheckedState(
           item.rowId
         );
       }
     );
 
+    checkbox.addEventListener("click", event => event.stopPropagation());
     row.addEventListener(
       "click",
       () => {

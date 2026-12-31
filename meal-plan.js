@@ -14,6 +14,7 @@ let allRecipes = [];
 let currentMealPlan = [];
 let selectedRecipe = null;
 let planBusy = false;
+let canEditMealPlan = false;
 
 function setPlanBusy(busy) {
   planBusy = busy;
@@ -47,7 +48,7 @@ function chooseMadeCount(item, plannedCount) {
 }
 
 async function markMade(item) {
-  if (planBusy || !item.recipe) return;
+  if (!canEditMealPlan || planBusy || !item.recipe) return;
   setPlanBusy(true);
   showPlanStatus("");
   try {
@@ -166,6 +167,20 @@ function renderMealPlan() {
     const title = document.createElement("span");
     title.textContent = recipe ? recipe.name : "Recipe no longer available";
 
+    if (!canEditMealPlan) {
+      left.appendChild(title);
+      if (recipe) {
+        const count = document.createElement("span");
+        count.className = "meal-plan-readonly-count";
+        const quantity = Number(item.count) || 1;
+        count.textContent = quantity + (quantity === 1 ? " batch" : " batches");
+        left.appendChild(count);
+      }
+      row.append(left);
+      mealPlanList.appendChild(row);
+      return;
+    }
+
     const countInput = document.createElement("input");
     countInput.type = "number";
     countInput.min = "1";
@@ -235,7 +250,7 @@ function renderMealPlan() {
 }
 
 async function addSelectedRecipeToMealPlan() {
-  if (planBusy) return;
+  if (!canEditMealPlan || planBusy) return;
   if (!selectedRecipe) {
     showShopNotice("Select a recipe first.");
     return;
@@ -281,7 +296,10 @@ document.addEventListener("click", event => {
   }
 });
 
-Promise.all([loadAllRecipes(), loadMealPlan()])
+getKitchenEditorUser().then(editor => {
+    canEditMealPlan = !!editor;
+    return Promise.all([canEditMealPlan ? loadAllRecipes() : Promise.resolve(), loadMealPlan()]);
+  })
   .catch(error => {
     console.error("Failed to initialize meal plan page:", error);
     mealPlanList.innerHTML = "<p>Failed to load meal plan recipes.</p>";

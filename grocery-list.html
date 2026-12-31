@@ -9,7 +9,7 @@
 
   <title>Grocery List | Pasquale's Bitchin' Kitchen</title>
 
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 
   
 
@@ -24,9 +24,9 @@
   <nav class="navbar" aria-label="Main navigation">
     <a class="brand-link" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="170" height="73"></a>
     <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><span class="garage-door-icon" aria-hidden="true"><span class="garage-door-panel"><span class="garage-door-handle"></span></span></span></button>
-    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html">Recipes</a></li><li><a href="add-recipe.html">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="grocery-list.html" aria-current="page">Grocery List</a></li><li><a href="garage.html">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
+    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html">All Recipes</a></li><li><a href="add-recipe.html">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="grocery-list.html" aria-current="page">Grocery List</a></li><li><a href="garage.html">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
   </nav>
-  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html" aria-current="page">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
+  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">All Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html" aria-current="page">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
 </header>
 
   <main class="grocery-list-page">
@@ -38,11 +38,12 @@
       </p>
 
       <p id="grocerySyncStatus" role="status" hidden></p>
+      <p data-requires-guest="true" hidden>Guest checkmarks are saved on this device only.</p>
 
       <div id="groceryManageSection">
         <section
           class="grocery-manual-add"
-          data-requires-auth="true"
+          data-requires-auth="true" hidden
         >
           <h3>Add Household or Extra Items</h3>
 
@@ -252,11 +253,11 @@
   <script src="supabase-config.js"></script>
   <script>if (!IS_LOCAL_PREVIEW) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
   <script src="local-preview.js?v=25"></script>
-  <script src="supabase-client.js"></script>
-  <script src="supabase-db.js?v=25"></script>
-  <script src="auth-guard.js"></script>
+  <script src="supabase-client.js?v=28"></script>
+  <script src="supabase-db.js?v=28"></script>
+  <script src="auth-guard.js?v=28"></script>
   <script src="ingredient-modal.js"></script>
-  <script src="grocery-list.js"></script>
+  <script src="grocery-list.js?v=28"></script>
   
   
   <script src="nav-menu.js"></script>

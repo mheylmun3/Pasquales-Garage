@@ -51,7 +51,7 @@ async function updateAuthStatus() {
   const user = await getCurrentUser();
 
   if (user) {
-    authStatus.textContent = `Signed in as ${user.email}`;
+    authStatus.textContent = (await getKitchenEditorUser()) ? `Signed in as ${user.email}` : `Signed in as ${user.email} — read-only access to this kitchen.`;
   } else {
     authStatus.textContent = "Not signed in.";
   }
@@ -71,7 +71,7 @@ if (loginForm) {
 
       loginPassword.value = "";
       await updateAuthStatus();
-      showAuthMessage("Signed In", "You have successfully signed in.");
+      showAuthMessage("Signed In", await getKitchenEditorUser() ? "You have successfully signed in." : "This account can browse but is not a member of this kitchen.");
     } catch (error) {
       console.error("Login failed:", error);
       showAuthMessage("Sign In Failed", error.message || "Login failed.");

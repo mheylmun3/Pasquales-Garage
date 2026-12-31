@@ -55,6 +55,7 @@ const confirmArchiveIngredientBtn = document.getElementById(
 );
 
 let allIngredients = [];
+let canEditIngredients = false;
 let ingredientCategories = [];
 
 let ingredientPendingArchive = null;
@@ -476,6 +477,21 @@ function renderIngredientList() {
 
       row.className =
         "inventory-item ingredient-management-item";
+
+      if (!canEditIngredients) {
+        const fields = document.createElement("div");
+        fields.className = "ingredient-readonly-fields";
+        const name = document.createElement("strong");
+        name.textContent = ingredient.name;
+        const unit = document.createElement("span");
+        unit.textContent = (ingredientUnits.find(([value]) => value === ingredient.default_unit)?.[1] || ingredient.default_unit || "Count");
+        const category = document.createElement("span");
+        category.textContent = ingredient.category?.name || "Household & Other";
+        fields.append(name, unit, category);
+        row.append(fields);
+        ingredientList.append(row);
+        return;
+      }
 
       const fields =
         document.createElement("div");
@@ -927,6 +943,7 @@ document.addEventListener(
 
 async function initializeIngredientsPage() {
   try {
+    canEditIngredients = !!(await getKitchenEditorUser());
     /*
      * Categories need to load first so both the
      * create form and existing ingredient rows

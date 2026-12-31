@@ -4297,3 +4297,10 @@ body .recipe-drawer .recipe-card,
 .shared-filter-btn { flex: 0 0 auto; white-space: nowrap; }
 .shared-filter-btn[aria-pressed="true"]::before { content: "✓ "; }
 @media (max-width: 420px) { .recipes-sort-bar { justify-content: center; padding-inline: .75rem; } .sort-inline { flex-wrap: wrap; } }
+
+/* Visitor view: no edit controls until kitchen membership is confirmed. */
+[data-requires-auth="true"][hidden], [data-requires-guest="true"][hidden] { display: none !important; }
+.ingredient-readonly-fields { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .75fr) minmax(0, 1fr); gap: .75rem 1.25rem; align-items: center; width: 100%; color: var(--text-main); }
+.ingredient-readonly-fields > * { overflow-wrap: anywhere; }
+.meal-plan-readonly-count { color: var(--text-soft); margin-inline-start: .75rem; }
+@media(max-width: 580px) { .ingredient-readonly-fields { grid-template-columns: 1fr 1fr; } .ingredient-readonly-fields > strong { grid-column: 1 / -1; } }

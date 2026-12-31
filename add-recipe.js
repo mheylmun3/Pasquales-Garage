@@ -686,6 +686,7 @@ if (authRequiredModal) {
 
 async function initializeAddRecipePage() {
   try {
+    if (!(await getKitchenEditorUser())) return;
     /*
      * Load Supabase ingredients before creating the initial row,
      * so search suggestions and unit autofill work immediately.

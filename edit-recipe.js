@@ -745,6 +745,7 @@ if (authRequiredModal) {
 
 async function initializeEditRecipePage() {
   try {
+    if (!(await getKitchenEditorUser())) return;
     /*
      * The catalog must load first because existing recipe ingredient rows
      * use it to locate the canonical ingredient and its default unit.

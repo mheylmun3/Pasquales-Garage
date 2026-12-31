@@ -10,12 +10,17 @@ function getSlugFromUrl() {
   return params.get("slug");
 }
 
-function displayRecipe(recipe) {
+async function displayRecipe(recipe) {
   recipeTitle.textContent = recipe.name;
   editRecipeLink.href = `edit-recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
   if (recipe.kitchenId !== KITCHEN_ID) {
     editRecipeLink.removeAttribute("data-requires-auth");
+    editRecipeLink.hidden = true;
     editRecipeLink.style.display = "none";
+  } else {
+    const editor = await getKitchenEditorUser();
+    editRecipeLink.hidden = !editor;
+    editRecipeLink.style.display = editor ? "" : "none";
   }
   const label = recipeOriginLabel(recipe);
   if (label) { const origin = document.createElement("span"); origin.className = "recipe-origin"; origin.textContent = label; recipeTitle.after(origin); }
@@ -53,6 +58,9 @@ function displayRecipe(recipe) {
 }
 
 function displayNotFound() {
+  editRecipeLink.removeAttribute("data-requires-auth");
+  editRecipeLink.hidden = true;
+  editRecipeLink.style.display = "none";
   recipeTitle.textContent = "Recipe not found";
   recipeServings.textContent = "";
   recipeImageDisplay.src = "";
@@ -71,7 +79,7 @@ async function loadRecipe() {
 
   try {
     const recipe = await fetchRecipeBySlugFromSupabase(slug);
-    displayRecipe(recipe);
+    await displayRecipe(recipe);
   } catch (error) {
     console.error("Error loading recipe:", error);
     displayNotFound();

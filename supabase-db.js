@@ -38,20 +38,9 @@ function formatIngredientText(name, quantity, unit) {
 }
 
 async function requireSignedInUser() {
-  const { data, error } =
-    await supabaseClient.auth.getUser();
-
-  if (error) {
-    throw error;
-  }
-
-  if (!data.user) {
-    throw new Error(
-      "You must be signed in to make changes."
-    );
-  }
-
-  return data.user;
+  const user = await getKitchenEditorUser();
+  if (!user) throw new Error("You must be signed in to this kitchen to make changes.");
+  return user;
 }
 
 /* =========================================================
@@ -121,7 +110,6 @@ async function getDefaultIngredientCategoryId() {
 ========================================================= */
 
 async function fetchAllRecipesFromSupabase() {
-  await requireSignedInUser();
   const { data: recipes, error } =
     await supabaseClient
       .from("recipes")
@@ -174,7 +162,6 @@ async function fetchAllRecipesFromSupabase() {
 async function fetchRecipeBySlugFromSupabase(
   slug
 ) {
-  await requireSignedInUser();
   const { data, error } = await supabaseClient
     .from("recipes")
     .select(`
