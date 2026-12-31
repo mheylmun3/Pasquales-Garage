@@ -4566,14 +4566,32 @@ main .airbrush-page-heading {
   padding: clamp(1.1rem, 1.6vw, 1.4rem) clamp(.6rem, 1.1vw, .95rem) clamp(.8rem, 1.1vw, 1rem);
   text-align: center;
   color: #fff0d8;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, #15120f23 0%, #1916120d 57%, #15120f11 100%) padding-box,
-    url("images/headings/classic-showroom.webp") center bottom / cover no-repeat padding-box,
     linear-gradient(#302c27,#39332b) padding-box,
     linear-gradient(175deg, #948c81 0%, #f0e5d3 9%, #776e64 34%, #ded4c4 61%, #7d7468 87%, #bab1a4 100%) border-box;
   border: 5px solid transparent;
   border-radius: clamp(9px, 1vw, 14px);
   box-shadow: 0 4px 9px #140f0c65, inset 0 0 0 1px #211e1a, inset 0 0 0 2px #c9beb178, inset 0 0 0 3px #272320, inset 0 3px 8px #100d0960;
+}
+/* Soften only the room behind the artwork. Low-contrast warm gray haze in
+   the central floor area blends the existing airbrushed contact shadow into
+   the showroom's concrete; a soft optical blur diffuses window/light detail.
+   The title, car, spray layer and metallic rim remain sharply rendered. */
+main .airbrush-page-heading::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: max(2px, calc(clamp(9px, 1vw, 14px) - 6px));
+  background:
+    radial-gradient(ellipse 56% 36% at 55% 79%,
+      #59554ec4 0%, #57534b9e 36%, #49453f42 70%, transparent 100%),
+    linear-gradient(180deg, #4e4a453d 0%, #55514b50 54%, #56514b45 100%),
+    url("images/headings/classic-showroom.webp") center bottom / cover no-repeat;
+  filter: blur(clamp(1.2px, .19vw, 2.5px)) saturate(.75) brightness(.9);
+  clip-path: inset(0 round max(2px, calc(clamp(9px, 1vw, 14px) - 6px)));
 }
 /* The plate and the functional cream card are siblings on the same centered
    rail. Keep the masonry/asphalt backdrop visible in the gap between them. */
@@ -4598,7 +4616,7 @@ main.page-with-standalone-heading > :is(.recipe-detail-card,.inventory-card,.for
 main .airbrush-page-heading .airbrush-heading-title {
   display: block;
   font-family: var(--pit-display);
-  font-size: clamp(2.05rem, 3.85vw, 3.55rem);
+  font-size: clamp(2.4rem, 4.65vw, 4.35rem);
   font-weight: 900;
   font-kerning: normal;
   letter-spacing: normal;
@@ -4608,9 +4626,9 @@ main .airbrush-page-heading .airbrush-heading-title {
   margin: 0;
   padding: .06em .10em .14em;
   text-align: center;
-  color: #fff0d8;
-  -webkit-text-stroke: .65px #292019;
-  text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ff974b, 3px 3px 0 #ef792b, 4px 4px 0 #b8541c, 5px 5px 2px #160f0bc0;
+  color: #fff3dc;
+  -webkit-text-stroke: .9px #201a15;
+  text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ff923d, 4px 4px 0 #e66e22, 5px 5px 0 #ac4415, 6px 7px 3px #160f0bc9;
 }
 /* The source picture stays as the finished static artwork; while drawing, its
    car/flame region and the independently moving airbrush are clipped apart.
@@ -4620,6 +4638,15 @@ main .airbrush-heading-art {
   --sweep-end: 77.8%;
   --sweep-cut: 77.8%;
   --sweep-nozzle-y: 42%;
+  --ground-contact: 68%;
+  --ground-fade: 76%;
+  --front-tire-x: 25.7%;
+  --front-tire-y: 69%;
+  --front-contact-y: 77.5%;
+  --rear-tire-x: 54.6%;
+  --rear-tire-y: 64%;
+  --rear-contact-y: 71%;
+  --chassis-contact-y: 75%;
   --pbk-sweep-front: var(--sweep-end);
   --pbk-sweep-lift: 0%;
   --pbk-mist-opacity: 0;
@@ -4642,6 +4669,28 @@ main .airbrush-heading-art img {
 main .airbrush-heading-art img {
   aspect-ratio: 1600 / 413;
   object-fit: contain;
+}
+/* Let the showroom floor show through beneath the car. Preserve the
+   wheel silhouettes and flame artwork while fading the original pale halo.
+   The tire contact shadows sit behind the car, rather than darkening it. */
+main .airbrush-heading-art > picture:first-child > img {
+  mask-image:
+    linear-gradient(to bottom, #000 var(--ground-contact), transparent var(--ground-fade)),
+    radial-gradient(ellipse 5% 11% at var(--front-tire-x) var(--front-tire-y), #000 85%, transparent 100%),
+    radial-gradient(ellipse 5% 12% at var(--rear-tire-x) var(--rear-tire-y), #000 86%, transparent 100%),
+    linear-gradient(to right, transparent 49%, #000 67%);
+  mask-composite: add;
+}
+main .airbrush-heading-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 5.5% 4% at var(--front-tire-x) calc(var(--front-contact-y) + 1%), #0a0908f5 0%, #15110ecb 34%, #17141052 68%, transparent 100%),
+    radial-gradient(ellipse 4.8% 3.5% at var(--rear-tire-x) calc(var(--rear-contact-y) + 1%), #0a0908d4 0%, #15110e9c 38%, transparent 100%),
+    radial-gradient(ellipse 26% 5.5% at 30% var(--chassis-contact-y), #100e0cc9 0%, #1714108c 44%, transparent 100%);
+  pointer-events: none;
 }
 main .airbrush-heading-art .airbrush-brush-layer {
   position: absolute;
@@ -4691,7 +4740,7 @@ main .airbrush-page-heading--catalog .airbrush-heading-inner {
   margin-inline: auto;
 }
 main .airbrush-page-heading--catalog .airbrush-heading-title {
-  font-size: clamp(2.2rem, 4.35vw, 4.05rem);
+  font-size: clamp(2.6rem, 5.25vw, 4.95rem);
 }
 main .airbrush-page-heading--catalog .airbrush-heading-art {
   /* The car itself is centered beneath the title (its center is at 30%
@@ -4700,6 +4749,15 @@ main .airbrush-page-heading--catalog .airbrush-heading-art {
   --sweep-end: 80.5%;
   --sweep-cut: 80.5%;
   --sweep-nozzle-y: 42%;
+  --ground-contact: 75%;
+  --ground-fade: 85%;
+  --front-tire-x: 21.8%;
+  --front-tire-y: 74%;
+  --front-contact-y: 83.5%;
+  --rear-tire-x: 49%;
+  --rear-tire-y: 69%;
+  --rear-contact-y: 76%;
+  --chassis-contact-y: 81%;
   width: min(69%, 940px);
   margin-inline: auto;
   translate: 20% 0;
@@ -4709,19 +4767,28 @@ main .airbrush-page-heading--catalog .airbrush-heading-art img {
 }
 @media (max-width: 700px) {
   main .airbrush-page-heading { margin-bottom: .75rem; padding: .95rem .45rem .8rem; border-width: 4px; }
-  main .airbrush-page-heading .airbrush-heading-title { font-size: clamp(1.55rem, 6.9vw, 2.6rem); padding-bottom: .12em; -webkit-text-stroke: .4px #292019; text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ff974b, 3px 3px 0 #b8541c, 4px 4px 2px #160f0bb0; }
+  main .airbrush-page-heading .airbrush-heading-title { font-size: clamp(1.75rem, 8.2vw, 3.25rem); padding-bottom: .12em; -webkit-text-stroke: .55px #201a15; text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ef792b, 4px 4px 0 #ac4415, 5px 5px 2px #160f0bb0; }
   main .airbrush-heading-art {
     --sweep-start: 73%;
     --sweep-end: 79.8%;
     --sweep-cut: 79.8%;
     --sweep-nozzle-y: 46%;
+    --ground-contact: 78%;
+    --ground-fade: 87%;
+    --front-tire-x: 29%;
+    --front-tire-y: 79%;
+    --front-contact-y: 88%;
+    --rear-tire-x: 60.5%;
+    --rear-tire-y: 71.5%;
+    --rear-contact-y: 80%;
+    --chassis-contact-y: 85%;
     width: min(78%, 550px);
     margin-top: .05rem;
     translate: 12.5% 0;
   }
   main .airbrush-heading-art img { aspect-ratio: 1080 / 236; }
   main .airbrush-page-heading--catalog.catalog-heading { margin-top: .8rem; padding: 1rem .7rem .8rem; }
-  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(1.95rem, 7.8vw, 2.75rem); }
+  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(2.15rem, 8.6vw, 3.15rem); }
 }
 @media (max-width: 850px) {
   main .airbrush-page-heading--catalog .airbrush-heading-art {
@@ -4731,6 +4798,15 @@ main .airbrush-page-heading--catalog .airbrush-heading-art img {
     --sweep-end: 79.8%;
     --sweep-cut: 79.8%;
     --sweep-nozzle-y: 46%;
+    --ground-contact: 78%;
+    --ground-fade: 87%;
+    --front-tire-x: 29%;
+    --front-tire-y: 79%;
+    --front-contact-y: 88%;
+    --rear-tire-x: 60.5%;
+    --rear-tire-y: 71.5%;
+    --rear-contact-y: 80%;
+    --chassis-contact-y: 85%;
     width: min(94%, 550px);
     margin-inline: auto;
     translate: none;
@@ -4751,6 +4827,9 @@ main .airbrush-page-heading--catalog .airbrush-heading-art img {
   main .airbrush-page-heading--catalog .airbrush-heading-title { background: none; color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
   main .airbrush-page-heading,
   main .airbrush-page-heading--catalog.catalog-heading { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  main .airbrush-page-heading::before,
+  main .airbrush-heading-art::before { display: none; }
+  main .airbrush-heading-art > picture:first-child > img { mask-image: none; }
   main .airbrush-heading-art.is-preparing > picture:first-child,
   main .airbrush-heading-art.is-painting > picture:first-child { visibility: visible; mask-image: none; clip-path: none; }
   main .airbrush-heading-art .airbrush-brush-layer,
