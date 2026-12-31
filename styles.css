@@ -4593,8 +4593,10 @@ main .airbrush-page-heading::before {
 main .airbrush-page-heading::after {
   z-index: -1;
   background: url("images/headings/option-b-showroom-titleless.webp") center / 100% 100% no-repeat;
-  filter: blur(clamp(1.8px, .48cqw, 7.5px));
-  mask-image: linear-gradient(to right, #000 0%, #000 20%, transparent 26.6%);
+  /* Gentle optical defocus: retain the mullions on the two near windows,
+     matching the softer detail on the distant window. */
+  filter: blur(clamp(.65px, .19cqw, 3px));
+  mask-image: linear-gradient(to right, #000 0%, #000 21%, transparent 26.6%);
 }
 @supports not (mask-image: linear-gradient(to right, #000, transparent)) {
   main .airbrush-page-heading::after { display: none; }
