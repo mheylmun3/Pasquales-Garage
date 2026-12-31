@@ -6,12 +6,13 @@
   const colors = window.matchMedia("(forced-colors: active)");
   if (motion.matches || colors.matches || !window.CSS ||
       !CSS.supports("mask-image", "linear-gradient(90deg,#000,transparent)") ||
+      !CSS.supports("mask-composite", "intersect") ||
       !CSS.supports("clip-path", "polygon(0% 0%,100% 0%,100% 100%)")) return;
 
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => value * value * (3 - 2 * value);
   const artwork = new Image();
-  artwork.src = "images/headings/option-b-showroom.webp";
+  artwork.src = "images/headings/option-b-showroom-titleless.webp";
   const startScene = async art => {
     if (art.dataset.paintStarted || document.hidden || motion.matches || colors.matches) return;
     art.dataset.paintStarted = "true";

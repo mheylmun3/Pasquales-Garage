@@ -4556,35 +4556,48 @@ main .ingredient-list-header > .pit-heading-compact { flex:1 1 auto; min-width:0
   }
 }
 
-/* Page-title plates. The lower scene is cropped directly from the original
-   Option B concept: the Charger, painted flames, tire shadows and reflected
-   orange light are the original pixels, not a separate car over a CSS shadow.
-   The blank showroom behind the live title blends into the original artwork. */
+/* One continuous, title-free Option B scene. The real page heading is
+   independent HTML text over the artwork. No separately stitched windows. */
 main .airbrush-page-heading {
   position: relative;
   min-width: 0;
   margin: 0 0 .95rem;
-  padding: clamp(.6rem, 1.4vw, 1.25rem) 0 0;
+  padding: 0;
   border: 5px solid transparent;
   border-radius: clamp(9px, 1vw, 14px);
   text-align: center;
   color: #fff0d8;
   isolation: isolate;
   overflow: hidden;
+  container-type: inline-size;
   background:
-    linear-gradient(#302c27,#39332b) padding-box,
+    linear-gradient(#26231f,#39332b) padding-box,
     linear-gradient(175deg,#948c81 0%,#f0e5d3 9%,#776e64 34%,#ded4c4 61%,#7d7468 87%,#bab1a4 100%) border-box;
   box-shadow: 0 4px 9px #140f0c65,inset 0 0 0 1px #211e1a,inset 0 0 0 2px #c9beb178;
 }
-main .airbrush-page-heading::before {
+main .airbrush-page-heading::before,
+main .airbrush-page-heading::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  aspect-ratio: 1040 / 274;
   pointer-events: none;
-  background: linear-gradient(#211e1b14,#231e1912),
-    url("images/headings/classic-showroom.webp") center / 100% 100% no-repeat;
-  filter: blur(clamp(1px,.15vw,2.2px)) brightness(.84) saturate(.85);
+}
+main .airbrush-page-heading::before {
+  z-index: -2;
+  background: url("images/headings/option-b-showroom-titleless.webp") center / 100% 100% no-repeat;
+}
+/* Defocus only the windows and their reflections. Both layers use the
+   very same aligned artwork; the Charger, flame trail and brush are sharp. */
+main .airbrush-page-heading::after {
+  z-index: -1;
+  background: url("images/headings/option-b-showroom-titleless.webp") center / 100% 100% no-repeat;
+  filter: blur(clamp(1.8px, .48cqw, 7.5px));
+  mask-image: linear-gradient(to right, #000 0%, #000 20%, transparent 26.6%);
+}
+@supports not (mask-image: linear-gradient(to right, #000, transparent)) {
+  main .airbrush-page-heading::after { display: none; }
 }
 main.page-with-standalone-heading {
   flex-direction: column;
@@ -4605,19 +4618,24 @@ main.page-with-standalone-heading > :is(.recipe-detail-card,.inventory-card,.for
   border-top: 3px solid transparent;
 }
 main .airbrush-page-heading .airbrush-heading-title {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8.26923cqw;
   position: relative;
   z-index: 2;
   font-family: var(--pit-display);
-  font-size: clamp(2.4rem, 4.65vw, 4.35rem);
+  font-size: clamp(2.05rem, 4.65vw, 4.35rem);
+  font-size: clamp(1.25rem, 7.2cqw, 4.35rem);
   font-weight: 900;
   font-kerning: normal;
   letter-spacing: normal;
   text-transform: uppercase;
-  line-height: 1.12;
+  line-height: 1.04;
   overflow-wrap: anywhere;
+  box-sizing: border-box;
   margin: 0 auto;
-  padding: .03em .25em .10em;
+  padding: .02em .25em .06em;
   text-align: center;
   color: #fff3dc;
   -webkit-text-stroke: .9px #201a15;
@@ -4636,16 +4654,20 @@ main .airbrush-heading-art {
   margin: 0 auto;
   pointer-events: none;
   isolation: isolate;
-  /* Only the top edge is blended, above the vehicle. Never fade the floor. */
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+
 }
 main .airbrush-heading-art :is(.option-b-finished,.option-b-moving-brush) {
   display: block;
   position: absolute;
   inset: 0;
-  background: url("images/headings/option-b-showroom.webp") center bottom / 100% auto no-repeat;
+  background: url("images/headings/option-b-showroom-titleless.webp") center bottom / 100% auto no-repeat;
 }
-main .airbrush-heading-art .option-b-finished { z-index: 0; }
+main .airbrush-heading-art .option-b-finished {
+  z-index: 0;
+  display: none;
+  background: url("images/headings/classic-showroom.webp") center bottom / 100% 145.74468% no-repeat;
+  filter: brightness(.82) saturate(.82) blur(1px);
+}
 main .airbrush-heading-art .option-b-moving-brush {
   z-index: 2;
   visibility: hidden;
@@ -4655,7 +4677,11 @@ main .airbrush-heading-art .option-b-moving-brush {
   clip-path: polygon(78.72% 44.15%, 78.94% 41.49%, 79.36% 41.49%, 79.36% 39.54%, 80.03% 38.30%, 80.45% 35.64%, 80.51% 33.69%, 79.58% 21.10%, 79.58% 15.96%, 79.87% 10.46%, 80.29% 8.69%, 81.06% 8.69%, 82.31% 10.46%, 83.17% 12.41%, 83.33% 14.72%, 83.17% 20.39%, 82.47% 27.66%, 81.79% 32.98%, 81.44% 34.75%, 81.63% 35.99%, 82.63% 33.69%, 84.65% 26.77%, 85.38% 24.65%, 85.42% 22.16%, 85.90% 20.92%, 85.71% 17.73%, 84.84% 18.44%, 84.71% 16.49%, 85.03% 15.07%, 85.74% 12.77%, 86.54% 12.77%, 86.63% 14.18%, 86.31% 15.96%, 85.90% 17.73%, 86.15% 20.74%, 86.86% 20.57%, 90.51% 12.41%, 92.63% 6.91%, 93.11% 7.45%, 93.37% 9.75%, 93.40% 12.06%, 92.53% 14.89%, 89.49% 21.99%, 88.01% 25.71%, 87.95% 28.90%, 88.43% 32.09%, 88.97% 36.88%, 89.49% 42.38%, 90.03% 47.70%, 90.29% 53.37%, 90.64% 58.16%, 91.19% 61.17%, 91.89% 67.02%, 92.79% 75.35%, 93.37% 83.16%, 93.85% 92.55%, 93.91% 98.76%, 93.24% 98.76%, 92.72% 90.25%, 92.02% 81.21%, 91.19% 74.82%, 90.38% 68.44%, 89.74% 61.35%, 89.04% 56.38%, 88.33% 52.30%, 87.95% 46.99%, 87.47% 41.49%, 86.96% 37.41%, 86.41% 33.16%, 85.93% 29.26%, 84.65% 33.33%, 82.40% 38.83%, 80.71% 42.38%, 80.26% 43.97%, 79.49% 44.86%, 78.97% 46.10%, 78.72% 45.57%);
 }
 main .airbrush-heading-art.is-option-b-painting .option-b-finished {
-  mask-image: linear-gradient(to right, #000 calc(var(--scene-reveal) - 3%), transparent calc(var(--scene-reveal) + 3%));
+  display: block;
+  mask-image:
+    linear-gradient(to right, transparent calc(var(--scene-reveal) - 3%), #000 calc(var(--scene-reveal) + 3%)),
+    linear-gradient(to bottom, transparent, #000 8%);
+  mask-composite: intersect;
 }
 main .airbrush-heading-art.is-option-b-painting .option-b-moving-brush { visibility: visible; }
 main .airbrush-heading-art .airbrush-heading-mist {
@@ -4670,8 +4696,8 @@ main .airbrush-heading-art .airbrush-heading-mist {
   filter: blur(.6px);
   opacity: var(--mist-opacity);
 }
-/* Keep the full composition proportional on very large monitors rather than
-   stretching the vehicle. The clean showroom fills the extra side margins. */
+/* The catalog spans its existing rail; scale the complete original image
+   proportionally instead of adding a second set of windows at the edges. */
 main .airbrush-page-heading--catalog.catalog-heading {
   width: var(--catalog-rail);
   max-width: 1600px;
@@ -4684,35 +4710,30 @@ main .airbrush-page-heading--catalog .airbrush-heading-inner {
   margin-inline: auto;
 }
 main .airbrush-page-heading--catalog .airbrush-heading-title {
-  font-size: clamp(2.6rem, 5.25vw, 4.95rem);
+  font-size: clamp(2.35rem, 5.25vw, 4.95rem);
+  font-size: clamp(1.45rem, 7.2cqw, 4.95rem);
 }
-main .airbrush-page-heading--catalog .airbrush-heading-art {
-  max-width: 1250px;
-}
-@media (min-width: 1330px) {
-  main .airbrush-page-heading--catalog .airbrush-heading-art {
-    mask-image: linear-gradient(to bottom,transparent,#000 16%), linear-gradient(to right,transparent,#000 8%,#000 94%,transparent);
-    mask-composite: intersect;
-  }
-}
+main .airbrush-page-heading--catalog .airbrush-heading-art { max-width: none; }
 @media (max-width: 700px) {
-  main .airbrush-page-heading { padding: .65rem 0 0; border-width: 4px; }
+  main .airbrush-page-heading { padding: 0; border-width: 4px; }
   main .airbrush-page-heading .airbrush-heading-title {
-    font-size: clamp(1.75rem, 8vw, 3.25rem);
+    font-size: clamp(1.45rem, 7.2vw, 3.25rem);
+    font-size: clamp(1.25rem, 7.2cqw, 3.25rem);
     -webkit-text-stroke: .55px #201a15;
     text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ef792b, 4px 4px 0 #ac4415, 5px 5px 2px #160f0bb0;
   }
   main .airbrush-page-heading--catalog.catalog-heading { margin-top: .8rem; }
-  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(1.95rem, 8.1vw, 3.15rem); }
+  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(1.45rem, 7.2vw, 3.15rem); font-size: clamp(1.45rem, 7.2cqw, 3.15rem); }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  main .airbrush-heading-art.is-option-b-painting .option-b-finished { mask-image: none; }
+  main .airbrush-heading-art.is-option-b-painting .option-b-finished { display: none; }
   main .airbrush-heading-art .option-b-moving-brush,
   main .airbrush-heading-art .airbrush-heading-mist { display: none; }
 }
 @media (forced-colors: active) {
   main .airbrush-page-heading { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
-  main .airbrush-page-heading::before { display: none; }
+  main .airbrush-page-heading::before,
+  main .airbrush-page-heading::after { display: none; }
   main .airbrush-page-heading .airbrush-heading-title { color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; }
   main .airbrush-heading-art { display: none; }
 }
