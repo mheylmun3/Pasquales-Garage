@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Garage | Pasquale's Bitchin' Kitchen</title><link rel="stylesheet" href="styles.css?v=24">  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=19">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/favicon.svg?v=19">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=19">
+</head><body><header class="shop-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand-link" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="170" height="73"></a>
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><span class="garage-door-icon" aria-hidden="true"><span class="garage-door-panel"><span class="garage-door-handle"></span></span></span></button>
+    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html">Recipes</a></li><li><a href="add-recipe.html">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="grocery-list.html">Grocery List</a></li><li><a href="garage.html" aria-current="page">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
+  </nav>
+  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html" aria-current="page">The Garage</a><a href="login.html">Login</a></div>
+</header>
+<main class="garage-page">
+ <section class="garage-intro"><div class="garage-intro-copy"><span class="shop-kicker">Pasquale’s automotive work</span><h1>The Garage</h1><p>Chrysler painter and fabricator, car enthusiast. A collection of Pasquale’s own builds and the remarkable cars he’s worked on over the years.</p></div><div class="garage-intro-racing" aria-hidden="true"></div></section>
+ <section class="garage-carousel" aria-label="Vehicle slideshow" aria-roledescription="carousel" tabindex="0">
+  <div class="carousel-heading">
+   <h2>From the shop</h2>
+   <div class="carousel-controls" aria-label="Slideshow controls" hidden>
+    <button type="button" class="carousel-button" id="carouselPrev" aria-label="Previous car">‹</button>
+    <button type="button" class="carousel-play" id="carouselPlay" aria-label="Pause slideshow">Pause</button>
+    <button type="button" class="carousel-button" id="carouselNext" aria-label="Next car">›</button>
+   </div>
+  </div>
+  <div class="carousel-viewport">
+   <div class="carousel-track">
+    <figure class="car-slide"><img src="images/garage/jeep-front.webp" alt="Pasquale with a trophy beside the front of his orange Jeep"><figcaption><span>1991 Jeep Wrangler YJ</span><small>Oh So Orange · Personal build</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/jeep-side.webp" alt="Side view of Pasquale's modified orange Jeep"><figcaption><span>1991 Jeep Wrangler YJ</span><small>Oh So Orange · Side profile</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/regina.webp" alt="Regina, the blue-purple four-door Jeep Wrangler, shown from the side"><figcaption><span>Regina</span><small>Family Jeep Wrangler · Blurple</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/jeep-rewind.webp" alt="Purple Jeep Rewind with retro red and blue graphics driving on desert rock"><figcaption><span>Jeep Rewind</span><small>Professional project</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/camaro-concept.webp" alt="Illustrative rolling shot of a red 1996 Chevrolet Camaro SS"><figcaption><span>1996 Chevrolet Camaro SS</span><small>Restoration concept</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/charger-concept.webp" alt="Illustrative rolling shot of a metallic brown 1973 Dodge Charger"><figcaption><span>1973 Dodge Charger</span><small>Restoration concept</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/mustang-concept.webp" alt="Illustrative rolling shot of a metallic gold 1967 Ford Mustang GTA Fastback"><figcaption><span>1967 Ford Mustang GTA Fastback</span><small>Restoration concept</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/museum-red-racer.webp" alt="Red No. 1 Ford GT40 Mk IV on display at The Henry Ford"><figcaption><span>1967 Ford GT40 Mk IV</span><small>No. 1 · 1967 Le Mans winner</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/museum-lotus-ford.webp" alt="Green and yellow No. 82 Lotus-Ford open-wheel racer"><figcaption><span>1965 Lotus-Ford Type 38</span><small>No. 82 · 1965 Indy 500 winner</small></figcaption></figure>
+    <figure class="car-slide"><img src="images/garage/museum-sweepstakes.webp" alt="1901 Ford Sweepstakes race car in the museum"><figcaption><span>1901 Ford “Sweepstakes”</span><small>1901 Grosse Pointe race winner</small></figcaption></figure>
+   </div>
+  </div>
+  <div class="carousel-footer"><div class="carousel-dots" aria-label="Select a car" hidden></div><p class="carousel-status" aria-live="polite" aria-atomic="true"></p></div>
+ </section>
+ <section class="garage-section" id="orange-jeep">
+   <div class="section-heading"><h2>Personal Builds</h2></div>
+   <article class="build-feature"><div class="build-photo"><a href="images/garage/jeep-side.webp" target="_blank" rel="noopener"><img src="images/garage/jeep-side.webp" alt="Custom orange Jeep, showing the modified side exhaust"></a></div>
+    <div class="build-info"><span class="shop-kicker">Signature build</span><h3>1991 Jeep Wrangler YJ</h3><p>Pasquale’s heavily modified YJ in Oh So Orange. Built and customized by hand, with performance upgrades and fabrication that make it unmistakably his.</p><ul class="build-specs"><li>Supercharged engine</li><li>Nitrous system with flip switches</li><li>Side-exit exhaust beneath the doors</li><li>Custom see-through hood</li><li>Oh So Orange finish</li></ul><a class="photo-link" href="images/garage/jeep-front.webp" target="_blank" rel="noopener">View front photo</a></div></article>
+   <article class="regina-card"><a class="regina-photo" href="images/garage/regina.webp" target="_blank" rel="noopener"><img src="images/garage/regina.webp" alt="Side profile of Regina, the family's blue-purple Jeep Wrangler" loading="lazy"></a><div class="regina-info"><span class="shop-kicker">Family Jeep</span><h3>Regina</h3><p>The family’s blurple Jeep Wrangler.</p><a class="photo-link" href="images/garage/regina.webp" target="_blank" rel="noopener">View full photo</a></div></article>
+ </section>
+ <section class="garage-section" id="collection">
+  <div class="section-heading"><h2>Restoration Projects</h2></div>
+  <div class="collection-grid">
+    <article class="museum-card"><a href="images/garage/camaro-concept.webp" target="_blank" rel="noopener"><img src="images/garage/camaro-concept.webp" loading="lazy" alt="Illustrated red 1996 Chevrolet Camaro SS"></a><div><h3>1996 Chevrolet Camaro SS</h3><p>Red</p><p class="concept-label">Restoration concept</p></div></article>
+    <article class="museum-card"><a href="images/garage/charger-concept.webp" target="_blank" rel="noopener"><img src="images/garage/charger-concept.webp" loading="lazy" alt="Illustrated metallic brown 1973 Dodge Charger"></a><div><h3>1973 Dodge Charger</h3><p>Metallic brown</p><p class="concept-label">Restoration concept</p></div></article>
+    <article class="museum-card"><a href="images/garage/mustang-concept.webp" target="_blank" rel="noopener"><img src="images/garage/mustang-concept.webp" loading="lazy" alt="Illustrated metallic gold 1967 Ford Mustang GTA Fastback"></a><div><h3>1967 Ford Mustang GTA Fastback</h3><p>Metallic gold</p><p class="concept-label">Restoration concept</p></div></article>
+  </div>
+ </section>
+ <section class="garage-section museum-work" id="museum">
+  <div class="section-heading"><h2>The Henry Ford Museum</h2></div>
+  <p class="section-intro">A look at some of the historic vehicles Pasquale has worked on.</p>
+  <div class="museum-grid">
+   <article class="museum-card"><a href="images/garage/museum-red-racer.webp" target="_blank" rel="noopener"><img src="images/garage/museum-red-racer.webp" loading="lazy" alt="Red Ford GT40 Mk IV with No. 1 and white stripes at The Henry Ford"></a><div><h3>1967 Ford GT40 Mk IV</h3><p>Dan Gurney and A.J. Foyt won the 1967 24 Hours of Le Mans in this No. 1 Ford, powered by a 427-cubic-inch V8. Its distinctive Gurney Bubble was added to the roof to accommodate Gurney’s height.</p></div></article>
+   <article class="museum-card"><a href="images/garage/museum-lotus-ford.webp" target="_blank" rel="noopener"><img src="images/garage/museum-lotus-ford.webp" loading="lazy" alt="Green and yellow number 82 Lotus Ford open-wheel racing car"></a><div><h3>1965 Lotus-Ford Type 38</h3><p>Jim Clark drove the No. 82 Lotus Type 38 to victory at the 1965 Indianapolis 500. Its lightweight chassis and rear-mounted Ford V8 transformed the sport, marking the end of the front-engine era at Indy.</p></div></article>
+   <article class="museum-card"><a href="images/garage/museum-sweepstakes.webp" target="_blank" rel="noopener"><img src="images/garage/museum-sweepstakes.webp" loading="lazy" alt="1901 Ford Sweepstakes racing car on museum display"></a><div><h3>1901 Ford “Sweepstakes”</h3><p>Built in Detroit in 1901, this 26-horsepower machine was Henry Ford’s first race car. His victory over Alexander Winton at Grosse Pointe attracted investors for the Henry Ford Company, a pivotal step toward the creation of Ford Motor Company.</p></div></article>
+  </div>
+ </section>
+ <section class="garage-section" id="professional-projects">
+  <div class="section-heading"><h2>More from the Shop</h2></div>
+  <article class="regina-card professional-card"><a class="regina-photo" href="images/garage/jeep-rewind.webp" target="_blank" rel="noopener"><img src="images/garage/jeep-rewind.webp" alt="Purple Jeep Rewind with colorful retro graphics on desert rock" loading="lazy"></a><div class="regina-info"><span class="shop-kicker">Professional project</span><h3>Jeep Rewind</h3><p>Pasquale worked on the Jeep Rewind, with its vivid purple finish and retro-inspired graphics.</p><a class="photo-link" href="images/garage/jeep-rewind.webp" target="_blank" rel="noopener">View full photo</a></div></article>
+ </section>
+</main>
+<footer class="shop-footer">
+    <div class="shop-footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="160" height="68"></a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="all-recipes.html">Recipes</a><a href="garage.html">The Garage</a></nav>
+      <span class="footer-copyright">© 2026 Pasquale's Bitchin' Kitchen</span>
+    </div>
+  </footer><script src="nav-menu.js"></script><script src="garage-carousel.js"></script><script src="garage-reveal.js"></script></body></html>

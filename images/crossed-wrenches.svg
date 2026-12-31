@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <g id="spanner">
+      <path fill="#dcd9d0" stroke="#202020" stroke-width=".8" stroke-linejoin="round" d="M4.5 42.5 C9.5 38.9 14.2 39.8 17.2 43.8 C19.5 46.6 22 46.6 26 46.6 H74 C78 46.6 80.5 45 83.5 42.8 C88.3 39.1 94.6 40.1 98.2 44.8 Q99 45.9 97.4 45.7 L92 44.7 C88.9 44.2 87.3 47.1 87 50.5 C86.7 53.6 88.4 55.1 91.1 56 L95.2 57.4 Q97 58 95.5 59.1 C90.5 61.1 85.8 60.2 82.8 56.2 C80.5 53.4 78 53.4 74 53.4 H26 C22 53.4 19.5 55 16.5 57.2 C11.7 60.9 5.4 59.9 1.8 55.2 Q1 54.1 2.6 54.3 L8 55.3 C11.1 55.8 12.7 52.9 13 49.5 C13.3 46.4 11.6 44.9 8.9 44 L4.8 42.6 Q3 42 4.5 42.5 Z"/>
+      <path d="M5.8 42.1 Q12.5 39.9 16.2 45 Q20 48.1 26 48.1 H74 Q81 48.1 85 43.8 Q91 41 96.2 44.5" fill="none" stroke="#fffdf5" stroke-width="1.05" stroke-linecap="round"/>
+      <path d="M3.8 55.8 Q10 59.8 15.5 55.4 Q20 51.8 26 51.8 H74 Q81 51.8 84 56.1 Q89 60 94.2 58.3" fill="none" stroke="#7a7770" stroke-width=".85" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#spanner" transform="rotate(-45 50 50)"/>
+  <use href="#spanner" transform="rotate(45 50 50)"/>
+</svg>

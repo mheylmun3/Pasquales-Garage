@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>All Recipes | Pasquale's Bitchin' Kitchen</title>
+
+  <link rel="stylesheet" href="styles.css?v=24" />
+
+  
+
+  
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=19">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/favicon.svg?v=19">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=19">
+</head>
+
+<body>
+  <header class="shop-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand-link" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="170" height="73"></a>
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><span class="garage-door-icon" aria-hidden="true"><span class="garage-door-panel"><span class="garage-door-handle"></span></span></span></button>
+    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html" aria-current="page">Recipes</a></li><li><a href="add-recipe.html">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="grocery-list.html">Grocery List</a></li><li><a href="garage.html">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
+  </nav>
+  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html" aria-current="page">Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
+</header>
+
+  <main class="all-recipes-page">
+    <div class="catalog-heading"><h1>Recipe Garage</h1><p>Browse your recipes and recipes shared by Gab.</p></div>
+    <div class="recipes-sort-bar">
+      <div class="sort-inline">
+        <label for="sortSelect">
+          Sort by:
+        </label>
+
+        <select
+          id="sortSelect"
+          class="styled-select"
+        >
+          <option value="alphabetical">
+            Alphabetical
+          </option>
+
+          <option value="popularity">
+            Popularity
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <section
+      class="all-recipes-category-filter"
+      aria-labelledby="categoryFilterHeading"
+    >
+      <h2 id="categoryFilterHeading">
+        Browse by Category
+      </h2>
+
+      <div
+        class="all-recipes-category-buttons"
+        id="categoryFilterButtons"
+      >
+        <button
+          type="button"
+          class="category-filter-btn active"
+          data-category=""
+          aria-pressed="true"
+        >
+          All Recipes
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="sweet-treats"
+          aria-pressed="false"
+        >
+          Desserts
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="breakfast"
+          aria-pressed="false"
+        >
+          Breakfast
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="soups"
+          aria-pressed="false"
+        >
+          Soups
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="crockpot-meals"
+          aria-pressed="false"
+        >
+          Crockpot Meals
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="stove"
+          aria-pressed="false"
+        >
+          Stove Meals
+        </button>
+
+        <button
+          type="button"
+          class="category-filter-btn"
+          data-category="side-dishes"
+          aria-pressed="false"
+        >
+          Side Dishes
+        </button>
+      </div>
+    </section>
+
+    <section class="recipes-content">
+      <div class="recipes-search-row">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search recipes"
+          autocomplete="off"
+          aria-label="Search recipes"
+        />
+      </div>
+
+      <div
+        id="recipeGrid"
+        class="recipe-grid"
+      ></div>
+    </section>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="shop-footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="160" height="68"></a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="all-recipes.html">Recipes</a><a href="garage.html">The Garage</a></nav>
+      <span class="footer-copyright">© 2026 Pasquale's Bitchin' Kitchen</span>
+    </div>
+  </footer>
+  <script src="shop-dialogs.js?v=15"></script>
+  <script src="supabase-config.js"></script>
+  <script>if (!IS_LOCAL_PREVIEW) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script src="local-preview.js?v=25"></script>
+  <script src="supabase-client.js"></script>
+  <script src="supabase-db.js?v=25"></script>
+  <script src="auth-guard.js"></script>
+  <script src="all-recipes.js"></script>
+  
+  
+  <script src="nav-menu.js"></script>
+<script src="shop-selects.js?v=14"></script>
+</body>
+</html>

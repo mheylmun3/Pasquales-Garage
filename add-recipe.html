@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Add Recipe | Pasquale's Bitchin' Kitchen</title>
+
+  <link rel="stylesheet" href="styles.css?v=24" />
+
+  
+
+  
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=19">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/favicon.svg?v=19">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=19">
+</head>
+
+<body>
+  <header class="shop-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand-link" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="170" height="73"></a>
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><span class="garage-door-icon" aria-hidden="true"><span class="garage-door-panel"><span class="garage-door-handle"></span></span></span></button>
+    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html">Recipes</a></li><li><a href="add-recipe.html" aria-current="page">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html">Inventory</a></li><li><a href="grocery-list.html">Grocery List</a></li><li><a href="garage.html">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
+  </nav>
+  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">Recipes</a><a href="add-recipe.html" aria-current="page">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
+</header>
+
+  <main class="form-page">
+    <section class="form-card">
+      <h2>Add a New Recipe</h2>
+
+      <form id="addRecipeForm">
+        <label for="recipeName">
+          Recipe Name
+        </label>
+
+        <input
+          type="text"
+          id="recipeName"
+          required
+        />
+
+        <label for="recipeCategory">
+          Category
+        </label>
+
+        <select
+          id="recipeCategory"
+          required
+        >
+          <option value="">
+            Select a category
+          </option>
+
+          <option value="breakfast">
+            Breakfast
+          </option>
+
+          <option value="soups">
+            Soups
+          </option>
+
+          <option value="crockpot-meals">
+            Crockpot Meals
+          </option>
+
+          <option value="stove">
+            Stove Meals
+          </option>
+
+          <option value="side-dishes">
+            Side Dishes
+          </option>
+
+          <option value="sweet-treats">
+            Desserts
+          </option>
+        </select>
+
+        <label for="recipeServings">
+          Servings
+        </label>
+
+        <input
+          type="number"
+          id="recipeServings"
+          min="1"
+          step="1"
+          placeholder="Servings"
+          required
+        />
+
+        <label for="recipeImage">
+          Recipe Image
+        </label>
+
+        <input
+          type="file"
+          id="recipeImage"
+          accept="image/*"
+        />
+
+        <img
+          id="recipeImagePreview"
+          alt="Recipe preview"
+          style="
+            display: none;
+            max-width: 260px;
+            border-radius: 18px;
+            margin-top: 0.75rem;
+          "
+        />
+
+        <div class="recipe-section">
+          <h3>Ingredients</h3>
+
+          <button
+            type="button"
+            id="openNewIngredientModalBtn"
+            class="ingredient-section-action"
+          >
+            Add New Ingredient
+          </button>
+
+          <div
+            id="addIngredientsList"
+            class="inventory-list"
+          ></div>
+
+          <button
+            type="button"
+            id="addIngredientRowBtn"
+          >
+            Add Ingredient Row
+          </button>
+        </div>
+
+        <label for="recipeInstructions">
+          Instructions
+        </label>
+
+        <textarea
+          id="recipeInstructions"
+          rows="8"
+          required
+        ></textarea>
+
+        <div class="share-setting" style="display:flex;gap:.65rem;align-items:center;padding:.75rem;border:1px solid var(--border-soft);border-radius:var(--radius-sm)">
+          <input type="checkbox" id="shareRecipe" style="width:18px;height:18px;flex:none">
+          <label for="shareRecipe" style="margin:0">Share this recipe with Gab's kitchen</label>
+        </div>
+        <button type="submit">
+          Save Recipe
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Add New Ingredient Modal -->
+  <div
+    id="newIngredientModal"
+    class="custom-modal-overlay"
+    style="display: none;"
+  >
+    <div class="custom-modal ingredient-create-modal">
+      <button
+        type="button"
+        id="closeNewIngredientModalBtn"
+        class="modal-close-btn"
+        aria-label="Close"
+      >
+        &times;
+      </button>
+
+      <h3>Add New Ingredient</h3>
+
+      <p>
+        Search before adding to make sure the ingredient does not already
+        exist.
+      </p>
+
+      <div class="ingredient-modal-search">
+        <label for="modalIngredientName">
+          Ingredient Name
+        </label>
+
+        <input
+          type="text"
+          id="modalIngredientName"
+          placeholder="Ingredient name"
+          autocomplete="off"
+        />
+
+        <div
+          id="modalIngredientSuggestions"
+          class="suggestions-list ingredient-modal-suggestions"
+        ></div>
+      </div>
+
+      <div class="ingredient-modal-unit-field">
+        <label for="modalIngredientUnit">
+          Default Unit
+        </label>
+
+        <select id="modalIngredientUnit">
+          <option value="count">Count</option>
+          <option value="tsp">tsp</option>
+          <option value="tbsp">tbsp</option>
+          <option value="cups">Cups</option>
+          <option value="oz">oz</option>
+          <option value="lbs">lbs</option>
+          <option value="ml">mL</option>
+          <option value="liters">Liters</option>
+          <option value="gallon">Gallon</option>
+          <option value="cans">Cans</option>
+          <option value="jars">Jars</option>
+          <option value="cloves">Cloves</option>
+          <option value="box">Box</option>
+          <option value="bag">Bag</option>
+          <option value="stick">Stick</option>
+          <option value="pint">Pint</option>
+          <option value="container">Container</option>
+        </select>
+      </div>
+
+      <div class="ingredient-modal-category-field">
+        <label for="modalIngredientCategory">
+          Category
+        </label>
+
+        <select id="modalIngredientCategory">
+          <!-- Loaded automatically from Supabase -->
+        </select>
+      </div>
+
+      <p
+        id="modalIngredientMessage"
+        class="ingredient-modal-message"
+      ></p>
+
+      <div class="custom-modal-actions">
+        <button
+          type="button"
+          id="cancelNewIngredientBtn"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          id="confirmNewIngredientBtn"
+        >
+          Add Ingredient
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Required Modal -->
+  <div
+    id="authRequiredModal"
+    class="custom-modal-overlay"
+    style="display: none;"
+  >
+    <div class="custom-modal auth-message-modal">
+      <h3>Please Login</h3>
+
+      <p id="authRequiredMessage">
+        Please login to add or change any recipes.
+      </p>
+
+      <div class="custom-modal-actions">
+        <button
+          type="button"
+          id="closeAuthRequiredBtn"
+        >
+          Close
+        </button>
+
+        <button
+          type="button"
+          id="goToLoginBtn"
+        >
+          Go to Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="shop-footer">
+    <div class="shop-footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="160" height="68"></a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="all-recipes.html">Recipes</a><a href="garage.html">The Garage</a></nav>
+      <span class="footer-copyright">© 2026 Pasquale's Bitchin' Kitchen</span>
+    </div>
+  </footer>
+  <script src="shop-dialogs.js?v=15"></script>
+  <script src="supabase-config.js"></script>
+  <script>if (!IS_LOCAL_PREVIEW) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script src="local-preview.js?v=25"></script>
+  <script src="supabase-client.js"></script>
+  <script src="supabase-db.js?v=25"></script>
+  <script src="auth-guard.js"></script>
+  <script src="ingredient-modal.js"></script>
+  <script src="add-recipe.js?v=14"></script>
+  
+  
+  <script src="nav-menu.js"></script>
+<script src="shop-selects.js?v=14"></script>
+</body>
+</html>

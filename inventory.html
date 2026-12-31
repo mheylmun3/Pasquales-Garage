@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Inventory | Pasquale's Bitchin' Kitchen</title>
+
+  <link rel="stylesheet" href="styles.css?v=24" />
+
+  
+
+  
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=19">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/favicon.svg?v=19">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=19">
+</head>
+
+<body>
+  <header class="shop-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand-link" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="170" height="73"></a>
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><span class="garage-door-icon" aria-hidden="true"><span class="garage-door-panel"><span class="garage-door-handle"></span></span></span></button>
+    <ul class="nav-links" id="desktopNav"><li><a href="all-recipes.html">Recipes</a></li><li><a href="add-recipe.html">Add Recipe</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="meal-plan.html">Meal Plan</a></li><li><a href="inventory.html" aria-current="page">Inventory</a></li><li><a href="grocery-list.html">Grocery List</a></li><li><a href="garage.html">The Garage</a></li><li><a href="login.html">Login</a></li></ul>
+  </nav>
+  <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html" aria-current="page">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
+</header>
+
+  <main class="inventory-page">
+    <section class="inventory-card">
+      <h2>Pantry Inventory</h2>
+
+      <div class="ingredient-selector">
+        <label for="ingredientSearch">
+          Search Ingredient
+        </label>
+
+        <div class="ingredient-search-wrapper">
+          <input
+            type="text"
+            id="ingredientSearch"
+            placeholder="Find ingredient"
+            autocomplete="off"
+          />
+
+          <div
+            id="ingredientSuggestions"
+            class="suggestions-list"
+          ></div>
+        </div>
+
+        <div class="inventory-form-row">
+          <div class="inventory-form-field">
+            <label for="ingredientQuantity">
+              Quantity
+            </label>
+
+            <input
+              type="number"
+              id="ingredientQuantity"
+              step="any"
+              placeholder="Quantity"
+            />
+          </div>
+
+          <div class="inventory-form-field inventory-unit-field">
+            <label for="ingredientUnit">
+              Unit
+            </label>
+
+            <input
+              type="text"
+              id="ingredientUnit"
+              placeholder=""
+              readonly
+              tabindex="-1"
+            />
+          </div>
+        </div>
+
+        <p class="inventory-help-text">
+          Use a negative quantity to subtract from inventory.
+        </p>
+
+        <div
+          class="inventory-actions"
+          data-requires-auth="true"
+        >
+          <button
+            id="addSelectedBtn"
+            type="button"
+          >
+            Update Inventory
+          </button>
+
+          <button
+            id="addNewBtn"
+            type="button"
+          >
+            Add New Ingredient
+          </button>
+        </div>
+      </div>
+
+      <div class="inventory-search">
+        <label for="inventorySearch">
+          Search Current Inventory
+        </label>
+
+        <input
+          type="text"
+          id="inventorySearch"
+          placeholder="Search inventory"
+          autocomplete="off"
+        />
+      </div>
+
+      <section class="inventory-list-section">
+        <h3>Current Inventory</h3>
+
+        <div
+          id="inventoryList"
+          class="inventory-list"
+        ></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Add New Ingredient Modal -->
+  <div
+    id="newIngredientModal"
+    class="custom-modal-overlay"
+    style="display: none;"
+  >
+    <div class="custom-modal ingredient-create-modal">
+      <button
+        type="button"
+        id="closeNewIngredientModalBtn"
+        class="modal-close-btn"
+        aria-label="Close"
+      >
+        &times;
+      </button>
+
+      <h3>Add New Ingredient</h3>
+
+      <p>
+        Search before adding to make sure the ingredient
+        does not already exist.
+      </p>
+
+      <div class="ingredient-modal-search">
+        <label for="modalIngredientName">
+          Ingredient Name
+        </label>
+
+        <input
+          type="text"
+          id="modalIngredientName"
+          placeholder="Ingredient name"
+          autocomplete="off"
+        />
+
+        <div
+          id="modalIngredientSuggestions"
+          class="suggestions-list ingredient-modal-suggestions"
+        ></div>
+      </div>
+
+      <div class="ingredient-modal-unit-field">
+        <label for="modalIngredientUnit">
+          Default Unit
+        </label>
+
+        <select id="modalIngredientUnit">
+          <option value="count">Count</option>
+          <option value="tsp">tsp</option>
+          <option value="tbsp">tbsp</option>
+          <option value="cups">Cups</option>
+          <option value="oz">oz</option>
+          <option value="lbs">lbs</option>
+          <option value="ml">mL</option>
+          <option value="liters">Liters</option>
+          <option value="gallon">Gallon</option>
+          <option value="cans">Cans</option>
+          <option value="jars">Jars</option>
+          <option value="cloves">Cloves</option>
+          <option value="box">Box</option>
+          <option value="bag">Bag</option>
+          <option value="stick">Stick</option>
+          <option value="pint">Pint</option>
+          <option value="container">Container</option>
+        </select>
+      </div>
+
+      <div class="ingredient-modal-category-field">
+        <label for="modalIngredientCategory">
+          Category
+        </label>
+
+        <select id="modalIngredientCategory">
+          <!-- Categories are loaded from Supabase -->
+        </select>
+      </div>
+
+      <p
+        id="modalIngredientMessage"
+        class="ingredient-modal-message"
+      ></p>
+
+      <div class="custom-modal-actions">
+        <button
+          type="button"
+          id="cancelNewIngredientBtn"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          id="confirmNewIngredientBtn"
+        >
+          Add Ingredient
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="shop-footer">
+    <div class="shop-footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Pasquale's Bitchin' Kitchen home"><img src="images/header-logo.svg?v=19" alt="Pasquale's Bitchin' Kitchen" width="160" height="68"></a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="all-recipes.html">Recipes</a><a href="garage.html">The Garage</a></nav>
+      <span class="footer-copyright">© 2026 Pasquale's Bitchin' Kitchen</span>
+    </div>
+  </footer>
+  <script src="shop-dialogs.js?v=15"></script>
+  <script src="supabase-config.js"></script>
+  <script>if (!IS_LOCAL_PREVIEW) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script src="local-preview.js?v=25"></script>
+  <script src="supabase-client.js"></script>
+  <script src="supabase-db.js?v=25"></script>
+  <script src="auth-guard.js"></script>
+
+  <!-- Must load before inventory.js -->
+  <script src="ingredient-modal.js"></script>
+
+  <script src="inventory.js"></script>
+  
+  
+  <script src="nav-menu.js"></script>
+<script src="shop-selects.js?v=14"></script>
+</body>
+</html>
