@@ -4305,48 +4305,114 @@ body .recipe-drawer .recipe-card,
 .meal-plan-readonly-count { color: var(--text-soft); margin-inline-start: .75rem; }
 @media(max-width: 580px) { .ingredient-readonly-fields { grid-template-columns: 1fr 1fr; } .ingredient-readonly-fields > strong { grid-column: 1 / -1; } }
 
-/* Interior title plates: the same brushed steel, orange edge and real folded
-   flag used in the Garage. The homepage's section headings are unaffected. */
+/* Approved racing speedline: the same painted metal plate for every page
+   and major section heading. The car descriptions still use their original
+   folded flags. Paint the two fine lines UNDER the orange bands; compensate
+   for the thicker left frame so both endpoints are visually 28px inset. */
 main .pit-page-heading {
-  --heading-flag-room: clamp(80px, 18%, 200px);
+  --stripe-region: clamp(80px, 19%, 246px);
+  --stripe-right: clamp(4px, .6%, 8px);
+  --pin-left: 22px;
+  --pin-right: 26px;
+  --pin-upper: 9px;
+  --pin-lower: 5px;
+  --stripe-enamel: linear-gradient(150deg,#ffbd58 0%,#ff9719 23%,#ff8206 40%,#e76505 67%,#ce5005 90%,#f6922e);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 3px solid transparent;
-  border-left: 6px solid var(--race-orange);
+  border: 2px solid #978878;
+  border-left: 6px solid #ec8430;
   border-radius: 2px;
   color: var(--race-cream);
-  background: linear-gradient(105deg, rgba(29,28,27,.89), rgba(40,37,34,.84)) padding-box,
-              var(--steel-trim) center / cover padding-box,
-              var(--steel-trim) center / 100% 130px border-box;
-  box-shadow: 0 3px 0 #362c2225, 0 4px 12px #100f0e25;
-  padding: clamp(.75rem, 1.4vw, 1rem) calc(var(--heading-flag-room) + .9rem) clamp(.75rem, 1.4vw, 1rem) clamp(.8rem, 1.6vw, 1.3rem);
+  background:
+    linear-gradient(90deg,#f28f4d,#e97c36 17%,#b85b28 56%,#eb7d2d 86%,#f28f4d)
+      left var(--pin-left) bottom var(--pin-upper) / calc(100% - var(--pin-left) - var(--pin-right)) 2px no-repeat,
+    linear-gradient(90deg,#b46c39a3,#b46c39 54%,#b46c39a3)
+      left var(--pin-left) bottom var(--pin-lower) / calc(100% - var(--pin-left) - var(--pin-right)) 1px no-repeat,
+    linear-gradient(180deg,#4b4034aa 0,#28221fde 38%,#171514eb 62%,#43342bde 100%),
+    var(--steel-trim) center / cover;
+  background-origin:padding-box;
+  background-clip:padding-box;
+  box-shadow: 0 3px 7px #0005;
+  padding: clamp(.8rem, 1.4vw, 1rem) calc(var(--stripe-region) + var(--stripe-right) + .95rem) clamp(1rem, 1.5vw, 1.2rem) clamp(.8rem, 1.6vw, 1.3rem);
   text-align: left;
   overflow-wrap: anywhere;
+  line-height: 1.2;
 }
+/* Clipped parallelograms keep the exact twin-band proportions even when
+   a long heading wraps to several lines. They never enter the text area. */
+main .pit-page-heading::before,
 main .pit-page-heading::after {
   content: "";
   position: absolute;
-  inset: 0 .35rem 0 auto;
-  width: var(--heading-flag-room);
-  z-index: -1;
-  background: url("images/waving-checkered-flag.webp") right center / contain no-repeat;
-  opacity: .54;
-  mask-image: linear-gradient(90deg, transparent, #000 30%);
-  pointer-events: none;
+  inset: -1px var(--stripe-right) -1px auto;
+  width:var(--stripe-region);
+  z-index:-1;
+  pointer-events:none;
+  background:var(--stripe-enamel);
+  opacity:1;
+  mask-image:none;
+}
+main .pit-page-heading::before {
+  clip-path:polygon(25% 0,60% 0,35% 100%,0 100%);
+}
+main .pit-page-heading::after {
+  clip-path:polygon(65% 0,100% 0,75% 100%,40% 100%);
 }
 main .pit-page-heading > :is(h1,h2) {
-  color: inherit;
-  margin: 0;
-  position: relative;
-  z-index: 1;
+  color:inherit;
+  margin:0;
+  position:relative;
+  z-index:1;
+  text-shadow:0 2px 2px #0009;
 }
+main :is(h1,h2,h3).pit-page-heading {text-shadow:0 2px 2px #0009;}
 main .category-header.pit-page-heading > p {
-  margin: .55rem 0 0;
-  color: #e6dac6;
+  margin:.55rem 0 0;
+  color:#e6dac6;
 }
-main .catalog-heading.pit-page-heading { min-height: 0; }
-main .garage-section > .section-heading.pit-page-heading { justify-content: flex-start; }
+main .catalog-heading.pit-page-heading { min-height:0; }
+main .section-heading.pit-page-heading { justify-content:flex-start; }
+/* Functional subsection headings carry a smaller version of the same
+   livery rather than adding oversized title plates inside the forms. */
+main .pit-heading-compact {
+  --stripe-region:clamp(50px,16%,115px);
+  --stripe-right:4px;
+  --pin-left:10px;
+  --pin-right:14px;
+  --pin-upper:5px;
+  --pin-lower:2px;
+  font-size:clamp(1rem,1.6vw,1.35rem);
+  padding:.55rem calc(var(--stripe-region) + var(--stripe-right) + .65rem) .7rem .75rem;
+  margin-bottom:.8rem;
+}
+main #categoryFilterHeading.pit-heading-compact {
+  width:min(420px,100%);
+  margin:0 auto 1rem;
+}
+main .ingredient-list-header > .pit-heading-compact { flex:1 1 auto; min-width:0; margin:0; }
+
+@media(max-width:700px) {
+  main .pit-page-heading {
+    --stripe-region:clamp(58px,23%,110px);
+    --stripe-right:4px;
+    --pin-left:12px;
+    --pin-right:15px;
+    border-left-width:5px;
+    padding-inline-start:.75rem;
+    padding-inline-end:calc(var(--stripe-region) + var(--stripe-right) + .65rem);
+  }
+  main .pit-heading-compact {
+    --stripe-region:clamp(45px,18%,85px);
+    --pin-left:10px;
+    --pin-right:13px;
+    padding-inline-end:calc(var(--stripe-region) + .7rem);
+  }
+}
+@media(forced-colors:active) {
+  main .pit-page-heading::before, main .pit-page-heading::after { display:none; }
+  main .pit-page-heading {padding-inline-end:1rem;}
+}
 
 /* A purposeful sign-in link without browser-default purple visited styling. */
 .login-required-message {
@@ -4370,14 +4436,6 @@ main .garage-section > .section-heading.pit-page-heading { justify-content: flex
 .login-required-message a:focus-visible {
   outline: 2px solid #a34b24;
   outline-offset: 4px;
-}
-@media(max-width: 650px) {
-  main .pit-page-heading {
-    --heading-flag-room: clamp(64px, 18%, 112px);
-    border-width: 2px;
-    border-left-width: 5px;
-  }
-  main .pit-page-heading::after { inset-inline-end: .2rem; opacity: .48; }
 }
 
 /* Short category labels replace clipped instruction snippets on drawer cards.
@@ -4417,4 +4475,83 @@ main .garage-section > .section-heading.pit-page-heading { justify-content: flex
 @media (max-width: 650px) {
   .recipe-drawer .featured-recipe-card { padding-inline: .8rem; }
   .recipe-drawer .recipe-card .recipe-card-category { font-size: .93rem; }
+}
+
+/* Keep the catalog title, sort controls and recipe grid on one shared rail.
+   In particular, ultra-wide viewports must not push the sort bar beyond the
+   title plate's 1600px cap. */
+.all-recipes-page {
+  --catalog-rail: min(1600px, calc(100% - 4rem));
+  --catalog-control-height: 48px;
+}
+.all-recipes-page .catalog-heading,
+.all-recipes-page .recipes-sort-bar,
+.all-recipes-page .recipes-content {
+  width: var(--catalog-rail);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.all-recipes-page .recipes-sort-bar {
+  padding: 0;
+  margin-block: .7rem 1.15rem;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .65rem .8rem;
+}
+.all-recipes-page .sort-inline {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.all-recipes-page .shared-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+  min-height: var(--catalog-control-height);
+  height: var(--catalog-control-height);
+  padding: .4rem .6rem;
+  margin: 0;
+}
+.all-recipes-page .sort-inline select,
+.all-recipes-page .sort-inline .shop-select-trigger {
+  min-height: var(--catalog-control-height);
+  height: var(--catalog-control-height);
+  margin: 0;
+  padding-block: .4rem;
+}
+.all-recipes-page .sort-inline .shop-select-wrap { flex: 0 1 auto; width: 195px; }
+@media (max-width: 700px) {
+  .all-recipes-page { --catalog-rail: calc(100% - 2rem); }
+}
+@media (max-width: 480px) {
+  .all-recipes-page .recipes-sort-bar { gap: .5rem; }
+  .all-recipes-page .shared-filter-btn { width: 104px; padding-inline: .35rem; }
+  .all-recipes-page .sort-inline { gap: .4rem; }
+  .all-recipes-page .sort-inline .shop-select-wrap,
+  .all-recipes-page .sort-inline > select { width: clamp(145px, 42vw, 195px); }
+}
+@media (max-width: 370px) {
+  .all-recipes-page .recipes-sort-bar { justify-content: flex-end; }
+}
+
+/* Desktop header uses the available viewport width, keeping the logo at
+   the left gutter and the final navigation link near the right gutter. */
+@media (min-width: 1181px) {
+  .shop-header .navbar {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .shop-header #desktopNav {
+    margin-inline-start: auto;
+    justify-content: flex-end;
+  }
+}
+@media (min-width: 1600px) {
+  .shop-header {
+    padding-inline-end: clamp(2.25rem, 3.25vw, 4rem);
+  }
 }
