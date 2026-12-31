@@ -9,7 +9,7 @@
 
   <title>Add Recipe | Pasquale's Bitchin' Kitchen</title>
 
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 
   
 
@@ -31,7 +31,16 @@
 
   <main class="form-page">
     <section class="form-card">
-      <h2 class="pit-page-heading">Add a New Recipe</h2>
+      <div class="airbrush-page-heading">
+        <h2 class="airbrush-heading-title">Add a New Recipe</h2>
+        <div class="airbrush-heading-art" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 700px)" srcset="images/headings/charger-airbrush-compact.webp" width="1080" height="236">
+            <img src="images/headings/charger-airbrush-wide.webp" width="1600" height="413" alt="" decoding="async" fetchpriority="high">
+          </picture>
+          <span class="airbrush-heading-mist"></span>
+        </div>
+      </div>
       <p class="login-required-message" data-requires-guest="true" hidden><a href="login.html">Sign in</a> to add a recipe.</p>
 
       <form id="addRecipeForm" data-requires-auth="true" hidden>
@@ -312,5 +321,6 @@
   
   <script src="nav-menu.js"></script>
 <script src="shop-selects.js?v=14"></script>
+  <script src="airbrush-heading.js?v=1" defer></script>
 </body>
 </html>

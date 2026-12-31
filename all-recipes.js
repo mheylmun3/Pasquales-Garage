@@ -9,6 +9,24 @@ const categoryFilterButtons = document.querySelectorAll(
 
 let allRecipes = [];
 let selectedCategory = "";
+
+function getRequestedCategory() {
+  const query = new URLSearchParams(window.location.search);
+  const requested = (query.get("category") || query.get("type") || "").trim().toLowerCase();
+  return requested === "desserts" ? "sweet-treats" : requested;
+}
+
+function syncCategoryUrl(category) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("type");
+    if (category) url.searchParams.set("category", category);
+    else url.searchParams.delete("category");
+    window.history.replaceState(null, "", url);
+  } catch (error) {
+    // The filter itself still works from local file previews where history APIs may be restricted.
+  }
+}
 let sharedOnly = false;
 
 function recipeMatchesSharing(recipe) {
@@ -177,7 +195,7 @@ function displayRecipes() {
   recipeGrid.appendChild(fragment);
 }
 
-function setSelectedCategory(selectedButton) {
+function setSelectedCategory(selectedButton, { render = true, syncUrl = true } = {}) {
   selectedCategory =
     selectedButton.dataset.category || "";
 
@@ -196,7 +214,8 @@ function setSelectedCategory(selectedButton) {
     );
   });
 
-  displayRecipes();
+  if (syncUrl) syncCategoryUrl(selectedCategory);
+  if (render) displayRecipes();
 }
 
 async function loadRecipes() {
@@ -253,4 +272,11 @@ categoryFilterButtons.forEach(button => {
   });
 });
 
+const requestedCategory = getRequestedCategory();
+const initialCategoryButton = Array.from(categoryFilterButtons).find(
+  button => button.dataset.category === requestedCategory
+) || Array.from(categoryFilterButtons).find(button => !button.dataset.category);
+if (initialCategoryButton) {
+  setSelectedCategory(initialCategoryButton, { render: false, syncUrl: false });
+}
 loadRecipes();
