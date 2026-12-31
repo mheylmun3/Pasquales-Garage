@@ -4569,7 +4569,7 @@ main .airbrush-page-heading {
 main .airbrush-page-heading .airbrush-heading-title {
   display: block;
   font-family: var(--pit-display);
-  font-size: clamp(1.75rem, 3.25vw, 2.95rem);
+  font-size: clamp(2.05rem, 3.85vw, 3.55rem);
   font-weight: 900;
   font-kerning: normal;
   letter-spacing: normal;
@@ -4596,7 +4596,7 @@ main .airbrush-heading-art {
   --paint-nozzle-x: 78%;
   --paint-nozzle-y: 42%;
   position: relative;
-  width: min(100%, 1040px);
+  width: min(78%, 690px);
   isolation: isolate;
   margin: -.15rem 0 0;
   pointer-events: none;
@@ -4654,14 +4654,17 @@ main .airbrush-heading-art .airbrush-heading-mist {
 main .airbrush-heading-art.is-painting .airbrush-heading-mist {
   animation: pbk-airbrush-mist 1.45s ease-out both;
 }
-/* The catalog floats on asphalt rather than inside a form card. Reuse the
-   kitchen's cream surface here so the charcoal finish remains readable. */
+/* Catalog: dark brushed steel from the Garage panels, with the artwork
+   and title sharing a more compact, centered layout. */
 main .airbrush-page-heading--catalog.catalog-heading {
   width: var(--catalog-rail);
   max-width: 1600px;
   margin: 1.2rem auto .5rem;
-  padding: clamp(.8rem, 2vw, 1.5rem) clamp(1rem, 2.8vw, 2.2rem);
-  background: #fffcf5;
+  padding: clamp(.85rem, 1.55vw, 1.45rem) clamp(1rem, 2.8vw, 2.2rem);
+  background:
+    linear-gradient(106deg, rgba(29,27,25,.76), rgba(41,37,33,.61)) padding-box,
+    var(--steel-trim) center / cover padding-box,
+    var(--steel-trim) center / 100% 130px border-box;
   border: 2px solid #8f8375;
   border-top: 4px solid #ec8430;
   border-radius: 2px;
@@ -4669,23 +4672,43 @@ main .airbrush-page-heading--catalog.catalog-heading {
   min-height: unset;
 }
 main .airbrush-page-heading--catalog .airbrush-heading-inner {
-  max-width: 1040px;
+  max-width: 740px;
   margin-inline: auto;
 }
 main .airbrush-page-heading--catalog .airbrush-heading-title {
-  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  font-size: clamp(2.2rem, 4.35vw, 4.05rem);
+  color: #fff0d8;
+  text-shadow: 0 2px 2px #181512cc;
+}
+main .airbrush-page-heading--catalog .airbrush-heading-art {
+  width: min(100%, 710px);
+  margin-inline: auto;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  main .airbrush-page-heading--catalog .airbrush-heading-title {
+    background: repeating-linear-gradient(0deg, #fff9eb08 0px, #fff9eb08 1px, #0000000d 1px, #0000000d 2px),
+      linear-gradient(180deg, #fff8e7 0%, #e6dbc7 48%, #fff1dc 65%, #c7b7a2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: .25px #e4d8c2;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 1px #100c09c9);
+  }
 }
 @media (max-width: 700px) {
   main .airbrush-page-heading { margin-bottom: .65rem; }
-  main .airbrush-page-heading .airbrush-heading-title { font-size: clamp(1.55rem, 6.2vw, 2.25rem); padding-bottom: .09em; }
+  main .airbrush-page-heading .airbrush-heading-title { font-size: clamp(1.65rem, 7vw, 2.6rem); padding-bottom: .09em; }
   main .airbrush-heading-art {
     --paint-nozzle-x: 79.4%;
     --paint-nozzle-y: 46%;
-    width: 100%;
+    width: 88%;
     margin-top: .05rem;
   }
   main .airbrush-heading-art img { aspect-ratio: 1080 / 236; }
   main .airbrush-page-heading--catalog.catalog-heading { margin-top: .8rem; padding: .8rem .9rem; }
+  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(1.95rem, 7.8vw, 2.75rem); }
+  main .airbrush-page-heading--catalog .airbrush-heading-art { width: 90%; margin-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   main .airbrush-heading-art.is-painting picture { animation: none; mask-image: none; }
@@ -4693,7 +4716,8 @@ main .airbrush-page-heading--catalog .airbrush-heading-title {
   main .airbrush-heading-art.is-painting .airbrush-heading-mist { animation: none; opacity: 0; }
 }
 @media (forced-colors: active) {
-  main .airbrush-page-heading .airbrush-heading-title { background: none; color: CanvasText; -webkit-text-stroke: 0; filter: none; }
+  main .airbrush-page-heading .airbrush-heading-title,
+  main .airbrush-page-heading--catalog .airbrush-heading-title { background: none; color: CanvasText; -webkit-text-stroke: 0; filter: none; }
   main .airbrush-page-heading--catalog.catalog-heading { background: Canvas; color: CanvasText; }
   main .airbrush-heading-art.is-painting picture { animation: none; mask-image: none; }
   main .airbrush-heading-mist { display: none; }
