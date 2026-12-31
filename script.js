@@ -10,11 +10,6 @@ function getRecipeClicks(slug) {
   return parseInt(localStorage.getItem(`${KITCHEN_ID}:clicks-${slug}`), 10) || 0;
 }
 
-function truncateText(text, maxLength = 110) {
-  if (!text) return "";
-  return text.length > maxLength ? `${text.slice(0, maxLength).trim()}...` : text;
-}
-
 function buildFeaturedCard(recipe) {
   const card = document.createElement("a");
   card.href = `recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
@@ -29,8 +24,10 @@ function buildFeaturedCard(recipe) {
     const img = document.createElement("img"); img.src = recipe.image; img.alt = recipe.name; img.className = "featured-recipe-image"; wrap.append(img); card.append(wrap);
   }
   const content = document.createElement("div"); content.className = "featured-card-content";
-  const title = document.createElement("h4"); title.textContent = recipe.name; content.append(title);
-  const desc = document.createElement("p"); desc.textContent = truncateText(recipe.instructions, 95) || "A recipe from the kitchen."; content.append(desc);
+  const labels = document.createElement("div"); labels.className = "drawer-card-labels";
+  const title = document.createElement("h4"); title.textContent = recipe.name; labels.append(title);
+  appendRecipeCategory(labels, recipe);
+  content.append(labels);
   appendRecipeOrigin(content, recipe);
   card.append(content);
   const drawer = document.createElement("div");

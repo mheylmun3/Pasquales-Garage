@@ -22,7 +22,9 @@ async function loadCategoryPage() {
     for (const recipe of recipes) {
       const card = document.createElement("a"); card.className = "recipe-card";
       card.href = "recipe.html?slug=" + encodeURIComponent(recipe.slug);
-      const h = document.createElement("h4"); h.textContent = recipe.name; card.append(h);
+      const h = document.createElement("h4"); h.textContent = recipe.name;
+      const labels = document.createElement("div"); labels.className = "drawer-card-labels";
+      labels.append(h); appendRecipeCategory(labels, recipe); card.append(labels);
       appendRecipeOrigin(card,recipe);
       card.addEventListener("click", () => {
         const key = KITCHEN_ID + ":clicks-" + recipe.slug;

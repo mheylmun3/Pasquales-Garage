@@ -104,7 +104,11 @@ function createRecipeCard(recipe) {
   const title = document.createElement("h4");
   title.textContent = recipe.name;
 
-  card.appendChild(title);
+  const labels = document.createElement("div");
+  labels.className = "drawer-card-labels";
+  labels.append(title);
+  appendRecipeCategory(labels, recipe);
+  card.append(labels);
   appendRecipeOrigin(card, recipe);
 
   card.addEventListener("click", () => {

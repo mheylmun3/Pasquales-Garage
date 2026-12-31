@@ -9,7 +9,7 @@
 
   <title>Edit Recipe | Pasquale's Bitchin' Kitchen</title>
 
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 
   
 
@@ -40,8 +40,8 @@
         </a>
       </div>
 
-      <h2>Edit Recipe</h2>
-      <p data-requires-guest="true" hidden><a href="login.html">Sign in</a> to edit a recipe.</p>
+      <h2 class="pit-page-heading">Edit Recipe</h2>
+      <p class="login-required-message" data-requires-guest="true" hidden><a href="login.html">Sign in</a> to edit a recipe.</p>
 
       <form id="editRecipeForm" data-requires-auth="true" hidden>
         <label for="recipeName">
@@ -337,7 +337,7 @@
     <div class="custom-modal auth-message-modal">
       <h3>Please Login</h3>
 
-      <p id="authRequiredMessage">
+      <p id="authRequiredMessage" class="login-required-message">
         Please login to add or change any recipes.
       </p>
 

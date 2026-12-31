@@ -4304,3 +4304,117 @@ body .recipe-drawer .recipe-card,
 .ingredient-readonly-fields > * { overflow-wrap: anywhere; }
 .meal-plan-readonly-count { color: var(--text-soft); margin-inline-start: .75rem; }
 @media(max-width: 580px) { .ingredient-readonly-fields { grid-template-columns: 1fr 1fr; } .ingredient-readonly-fields > strong { grid-column: 1 / -1; } }
+
+/* Interior title plates: the same brushed steel, orange edge and real folded
+   flag used in the Garage. The homepage's section headings are unaffected. */
+main .pit-page-heading {
+  --heading-flag-room: clamp(80px, 18%, 200px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-left: 6px solid var(--race-orange);
+  border-radius: 2px;
+  color: var(--race-cream);
+  background: linear-gradient(105deg, rgba(29,28,27,.89), rgba(40,37,34,.84)) padding-box,
+              var(--steel-trim) center / cover padding-box,
+              var(--steel-trim) center / 100% 130px border-box;
+  box-shadow: 0 3px 0 #362c2225, 0 4px 12px #100f0e25;
+  padding: clamp(.75rem, 1.4vw, 1rem) calc(var(--heading-flag-room) + .9rem) clamp(.75rem, 1.4vw, 1rem) clamp(.8rem, 1.6vw, 1.3rem);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+main .pit-page-heading::after {
+  content: "";
+  position: absolute;
+  inset: 0 .35rem 0 auto;
+  width: var(--heading-flag-room);
+  z-index: -1;
+  background: url("images/waving-checkered-flag.webp") right center / contain no-repeat;
+  opacity: .54;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  pointer-events: none;
+}
+main .pit-page-heading > :is(h1,h2) {
+  color: inherit;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+main .category-header.pit-page-heading > p {
+  margin: .55rem 0 0;
+  color: #e6dac6;
+}
+main .catalog-heading.pit-page-heading { min-height: 0; }
+main .garage-section > .section-heading.pit-page-heading { justify-content: flex-start; }
+
+/* A purposeful sign-in link without browser-default purple visited styling. */
+.login-required-message {
+  font-family: var(--pit-display);
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: #302a24;
+  margin: .85rem 0 1.2rem;
+}
+.login-required-message a,
+.login-required-message a:visited {
+  color: #9b431b;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .19em;
+}
+.login-required-message a:hover { color: #633019; }
+.login-required-message a:focus-visible {
+  outline: 2px solid #a34b24;
+  outline-offset: 4px;
+}
+@media(max-width: 650px) {
+  main .pit-page-heading {
+    --heading-flag-room: clamp(64px, 18%, 112px);
+    border-width: 2px;
+    border-left-width: 5px;
+  }
+  main .pit-page-heading::after { inset-inline-end: .2rem; opacity: .48; }
+}
+
+/* Short category labels replace clipped instruction snippets on drawer cards.
+   Allow long recipe names and labels to wrap naturally, including on mobile. */
+.recipe-drawer .drawer-card-labels {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  text-align: center;
+}
+.recipe-drawer .drawer-card-labels h4 { margin: 0; }
+.recipe-drawer .featured-card-content { gap: .5rem; }
+.recipe-drawer .recipe-card .recipe-card-category {
+  margin: 0;
+  font-family: var(--pit-display);
+  font-size: clamp(.88rem, 1.2vw, 1.03rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  color: #372014;
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.recipe-drawer .featured-card-content {
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+}
+.recipe-drawer .featured-card-content .recipe-origin { margin-top: .25rem; align-self: end; }
+.recipe-drawer .recipe-origin { max-width: 100%; white-space: normal; }
+@media (max-width: 650px) {
+  .recipe-drawer .featured-recipe-card { padding-inline: .8rem; }
+  .recipe-drawer .recipe-card .recipe-card-category { font-size: .93rem; }
+}
