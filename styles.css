@@ -4678,9 +4678,8 @@ main .airbrush-heading-art .option-b-moving-brush {
   background-image: url("images/headings/option-b-layer-brush.webp");
   transform: translateX(var(--brush-x));
 }
-/* A single transparent canvas is used only during the sweep. Drawing
-   the stationary and stretching regions into the same pixel buffer
-   avoids a hairline between two separately clipped elements. */
+/* During the sweep, a transparent canvas reveals the fixed flame design
+   with a soft, nozzle-following paint matte. No flame pixels are scaled. */
 main .airbrush-heading-art.is-option-b-painting .option-b-flame {
   background-image: none;
 }
@@ -4697,11 +4696,15 @@ main .airbrush-heading-art .airbrush-heading-mist {
   z-index: 2;
   left: var(--brush-front);
   top: 44.15%;
-  width: 4%;
-  height: 7%;
-  transform: translate(-100%,-50%);
-  background: radial-gradient(ellipse at 98% 50%, #ffcf9cc9 0%, #f48a3b7a 20%, #ed7e3529 53%, transparent 78%);
-  filter: blur(.6px);
+  width: 5.8%;
+  height: 17%;
+  transform: translate(-100%,-50%) rotate(-9deg);
+  transform-origin: right center;
+  background:
+    radial-gradient(ellipse at 93% 50%, #ffe0b3d9 0%, #fda45da3 12%, #ee773d4a 34%, transparent 70%),
+    radial-gradient(ellipse at 48% 50%, #ff932d59 0%, #ed7e3529 38%, transparent 76%);
+  clip-path: polygon(100% 43%, 100% 57%, 0 100%, 0 0);
+  filter: blur(.75px);
   opacity: var(--mist-opacity);
 }
 /* The catalog spans its existing rail; scale the complete original image
