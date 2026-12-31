@@ -4390,6 +4390,35 @@ main #categoryFilterHeading.pit-heading-compact {
   width:min(420px,100%);
   margin:0 auto 1rem;
 }
+/* On desktop, the title spans the category row plus half of the
+   surrounding space on the catalog rail. The four equal outer tracks
+   make the title exactly halfway between the category and main widths.
+   Keep the compact title and wrapping buttons on mobile/tablet. */
+@media (min-width: 1024px) {
+  main.all-recipes-page .all-recipes-category-filter {
+    width:var(--catalog-rail, calc(100% - 2rem));
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,max-content) repeat(2,minmax(0,1fr));
+  }
+  main.all-recipes-page .all-recipes-category-buttons {
+    grid-column:3;
+    min-width:0;
+  }
+  main.all-recipes-page #categoryFilterHeading.pit-heading-compact {
+    grid-column:2 / 5;
+    grid-row:1;
+    width:100%;
+    box-sizing:border-box;
+    font-size:clamp(1.65rem,2vw,2rem);
+    --stripe-region:clamp(94px,12%,138px);
+    --stripe-right:6px;
+    --pin-left:16px;
+    --pin-right:20px;
+    --pin-upper:8px;
+    --pin-lower:4px;
+    padding:.72rem calc(var(--stripe-region) + var(--stripe-right) + .8rem) .9rem 1rem;
+  }
+}
 main .ingredient-list-header > .pit-heading-compact { flex:1 1 auto; min-width:0; margin:0; }
 
 @media(max-width:700px) {
