@@ -4556,45 +4556,36 @@ main .ingredient-list-header > .pit-heading-compact { flex:1 1 auto; min-width:0
   }
 }
 
-/* Main page titles: a rounded license-plate frame with the approved classic
-   showroom backdrop and warm ivory lettering with an orange offset.
-   The racing speedline .pit-page-heading remains the subsection style. */
+/* Page-title plates. The lower scene is cropped directly from the original
+   Option B concept: the Charger, painted flames, tire shadows and reflected
+   orange light are the original pixels, not a separate car over a CSS shadow.
+   The blank showroom behind the live title blends into the original artwork. */
 main .airbrush-page-heading {
   position: relative;
   min-width: 0;
   margin: 0 0 .95rem;
-  padding: clamp(1.1rem, 1.6vw, 1.4rem) clamp(.6rem, 1.1vw, .95rem) clamp(.8rem, 1.1vw, 1rem);
+  padding: clamp(.6rem, 1.4vw, 1.25rem) 0 0;
+  border: 5px solid transparent;
+  border-radius: clamp(9px, 1vw, 14px);
   text-align: center;
   color: #fff0d8;
   isolation: isolate;
+  overflow: hidden;
   background:
     linear-gradient(#302c27,#39332b) padding-box,
-    linear-gradient(175deg, #948c81 0%, #f0e5d3 9%, #776e64 34%, #ded4c4 61%, #7d7468 87%, #bab1a4 100%) border-box;
-  border: 5px solid transparent;
-  border-radius: clamp(9px, 1vw, 14px);
-  box-shadow: 0 4px 9px #140f0c65, inset 0 0 0 1px #211e1a, inset 0 0 0 2px #c9beb178, inset 0 0 0 3px #272320, inset 0 3px 8px #100d0960;
+    linear-gradient(175deg,#948c81 0%,#f0e5d3 9%,#776e64 34%,#ded4c4 61%,#7d7468 87%,#bab1a4 100%) border-box;
+  box-shadow: 0 4px 9px #140f0c65,inset 0 0 0 1px #211e1a,inset 0 0 0 2px #c9beb178;
 }
-/* Soften only the room behind the artwork. Low-contrast warm gray haze in
-   the central floor area blends the existing airbrushed contact shadow into
-   the showroom's concrete; a soft optical blur diffuses window/light detail.
-   The title, car, spray layer and metallic rim remain sharply rendered. */
 main .airbrush-page-heading::before {
   content: "";
   position: absolute;
-  inset: 3px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  border-radius: max(2px, calc(clamp(9px, 1vw, 14px) - 6px));
-  background:
-    radial-gradient(ellipse 56% 36% at 55% 79%,
-      #59554ec4 0%, #57534b9e 36%, #49453f42 70%, transparent 100%),
-    linear-gradient(180deg, #4e4a453d 0%, #55514b50 54%, #56514b45 100%),
-    url("images/headings/classic-showroom.webp") center bottom / cover no-repeat;
-  filter: blur(clamp(1.2px, .19vw, 2.5px)) saturate(.75) brightness(.9);
-  clip-path: inset(0 round max(2px, calc(clamp(9px, 1vw, 14px) - 6px)));
+  background: linear-gradient(#211e1b14,#231e1912),
+    url("images/headings/classic-showroom.webp") center / 100% 100% no-repeat;
+  filter: blur(clamp(1px,.15vw,2.2px)) brightness(.84) saturate(.85);
 }
-/* The plate and the functional cream card are siblings on the same centered
-   rail. Keep the masonry/asphalt backdrop visible in the gap between them. */
 main.page-with-standalone-heading {
   flex-direction: column;
   align-items: center;
@@ -4615,127 +4606,80 @@ main.page-with-standalone-heading > :is(.recipe-detail-card,.inventory-card,.for
 }
 main .airbrush-page-heading .airbrush-heading-title {
   display: block;
+  position: relative;
+  z-index: 2;
   font-family: var(--pit-display);
   font-size: clamp(2.4rem, 4.65vw, 4.35rem);
   font-weight: 900;
   font-kerning: normal;
   letter-spacing: normal;
   text-transform: uppercase;
-  line-height: 1.14;
+  line-height: 1.12;
   overflow-wrap: anywhere;
-  margin: 0;
-  padding: .06em .10em .14em;
+  margin: 0 auto;
+  padding: .03em .25em .10em;
   text-align: center;
   color: #fff3dc;
   -webkit-text-stroke: .9px #201a15;
   text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ff923d, 4px 4px 0 #e66e22, 5px 5px 0 #ac4415, 6px 7px 3px #160f0bc9;
 }
-/* The source picture stays as the finished static artwork; while drawing, its
-   car/flame region and the independently moving airbrush are clipped apart.
-   Geometry is measured from each transparent illustration, not from the page. */
 main .airbrush-heading-art {
-  --sweep-start: 66%;
-  --sweep-end: 77.8%;
-  --sweep-cut: 77.8%;
-  --sweep-nozzle-y: 42%;
-  --ground-contact: 68%;
-  --ground-fade: 76%;
-  --front-tire-x: 25.7%;
-  --front-tire-y: 69%;
-  --front-contact-y: 77.5%;
-  --rear-tire-x: 54.6%;
-  --rear-tire-y: 64%;
-  --rear-contact-y: 71%;
-  --chassis-contact-y: 75%;
-  --pbk-sweep-front: var(--sweep-end);
-  --pbk-sweep-lift: 0%;
-  --pbk-mist-opacity: 0;
+  --scene-reveal: 110%;
+  --brush-x: 0%;
+  --brush-y: 0%;
+  --brush-opacity: 0;
+  --mist-opacity: 0;
+  --brush-front: 78.6%;
   position: relative;
-  /* The vehicle's optical center is about 34% of the artwork width.
-     Shift the artwork just enough to center the car under the title. */
-  width: min(74%, 690px);
-  isolation: isolate;
-  margin: -.15rem auto 0;
-  translate: 16% 0;
-  pointer-events: none;
-}
-main .airbrush-heading-art picture,
-main .airbrush-heading-art img {
-  display: block;
   width: 100%;
-  max-width: 100%;
-  height: auto;
-}
-main .airbrush-heading-art img {
-  aspect-ratio: 1600 / 413;
-  object-fit: contain;
-}
-/* Let the showroom floor show through beneath the car. Preserve the
-   wheel silhouettes and flame artwork while fading the original pale halo.
-   The tire contact shadows sit behind the car, rather than darkening it. */
-main .airbrush-heading-art > picture:first-child > img {
-  mask-image:
-    linear-gradient(to bottom, #000 var(--ground-contact), transparent var(--ground-fade)),
-    radial-gradient(ellipse 5% 11% at var(--front-tire-x) var(--front-tire-y), #000 85%, transparent 100%),
-    radial-gradient(ellipse 5% 12% at var(--rear-tire-x) var(--rear-tire-y), #000 86%, transparent 100%),
-    linear-gradient(to right, transparent 49%, #000 67%);
-  mask-composite: add;
-}
-main .airbrush-heading-art::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 5.5% 4% at var(--front-tire-x) calc(var(--front-contact-y) + 1%), #0a0908f5 0%, #15110ecb 34%, #17141052 68%, transparent 100%),
-    radial-gradient(ellipse 4.8% 3.5% at var(--rear-tire-x) calc(var(--rear-contact-y) + 1%), #0a0908d4 0%, #15110e9c 38%, transparent 100%),
-    radial-gradient(ellipse 26% 5.5% at 30% var(--chassis-contact-y), #100e0cc9 0%, #1714108c 44%, transparent 100%);
+  aspect-ratio: 1040 / 188;
+  margin: 0 auto;
   pointer-events: none;
+  isolation: isolate;
+  /* Only the top edge is blended, above the vehicle. Never fade the floor. */
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
 }
-main .airbrush-heading-art .airbrush-brush-layer {
+main .airbrush-heading-art :is(.option-b-finished,.option-b-moving-brush) {
+  display: block;
   position: absolute;
   inset: 0;
+  background: url("images/headings/option-b-showroom.webp") center bottom / 100% auto no-repeat;
+}
+main .airbrush-heading-art .option-b-finished { z-index: 0; }
+main .airbrush-heading-art .option-b-moving-brush {
   z-index: 2;
   visibility: hidden;
-  clip-path: inset(0 0 0 var(--sweep-cut));
-  transform: translate(calc(var(--pbk-sweep-front) - var(--sweep-end)), var(--pbk-sweep-lift));
+  opacity: var(--brush-opacity);
+  transform: translate(var(--brush-x),var(--brush-y));
+  mask-image: linear-gradient(to bottom, #000 64%, transparent 100%);
+  clip-path: polygon(78.72% 44.15%, 78.94% 41.49%, 79.36% 41.49%, 79.36% 39.54%, 80.03% 38.30%, 80.45% 35.64%, 80.51% 33.69%, 79.58% 21.10%, 79.58% 15.96%, 79.87% 10.46%, 80.29% 8.69%, 81.06% 8.69%, 82.31% 10.46%, 83.17% 12.41%, 83.33% 14.72%, 83.17% 20.39%, 82.47% 27.66%, 81.79% 32.98%, 81.44% 34.75%, 81.63% 35.99%, 82.63% 33.69%, 84.65% 26.77%, 85.38% 24.65%, 85.42% 22.16%, 85.90% 20.92%, 85.71% 17.73%, 84.84% 18.44%, 84.71% 16.49%, 85.03% 15.07%, 85.74% 12.77%, 86.54% 12.77%, 86.63% 14.18%, 86.31% 15.96%, 85.90% 17.73%, 86.15% 20.74%, 86.86% 20.57%, 90.51% 12.41%, 92.63% 6.91%, 93.11% 7.45%, 93.37% 9.75%, 93.40% 12.06%, 92.53% 14.89%, 89.49% 21.99%, 88.01% 25.71%, 87.95% 28.90%, 88.43% 32.09%, 88.97% 36.88%, 89.49% 42.38%, 90.03% 47.70%, 90.29% 53.37%, 90.64% 58.16%, 91.19% 61.17%, 91.89% 67.02%, 92.79% 75.35%, 93.37% 83.16%, 93.85% 92.55%, 93.91% 98.76%, 93.24% 98.76%, 92.72% 90.25%, 92.02% 81.21%, 91.19% 74.82%, 90.38% 68.44%, 89.74% 61.35%, 89.04% 56.38%, 88.33% 52.30%, 87.95% 46.99%, 87.47% 41.49%, 86.96% 37.41%, 86.41% 33.16%, 85.93% 29.26%, 84.65% 33.33%, 82.40% 38.83%, 80.71% 42.38%, 80.26% 43.97%, 79.49% 44.86%, 78.97% 46.10%, 78.72% 45.57%);
 }
+main .airbrush-heading-art.is-option-b-painting .option-b-finished {
+  mask-image: linear-gradient(to right, #000 calc(var(--scene-reveal) - 3%), transparent calc(var(--scene-reveal) + 3%));
+}
+main .airbrush-heading-art.is-option-b-painting .option-b-moving-brush { visibility: visible; }
 main .airbrush-heading-art .airbrush-heading-mist {
   position: absolute;
   z-index: 1;
-  left: var(--pbk-sweep-front);
-  top: calc(var(--sweep-nozzle-y) + var(--pbk-sweep-lift));
-  width: 10%;
-  height: 13%;
-  opacity: var(--pbk-mist-opacity);
-  transform: translate(-100%, -50%);
-  transform-origin: right center;
-  background:
-    radial-gradient(ellipse at 98% 48%, #ffc17feb 0%, #f48a3b96 18%, #ed7e3535 52%, transparent 78%);
+  left: var(--brush-front);
+  top: 44%;
+  width: 12%;
+  height: 20%;
+  transform: translate(-100%,-50%);
+  background: radial-gradient(ellipse at 98% 50%, #ffcf9cc9 0%, #f48a3b7a 20%, #ed7e3529 53%, transparent 78%);
   filter: blur(.6px);
-  pointer-events: none;
+  opacity: var(--mist-opacity);
 }
-main .airbrush-heading-art.is-preparing > picture:first-child { visibility: hidden; }
-main .airbrush-heading-art.is-painting > picture:first-child {
-  clip-path: inset(0 max(calc(100% - var(--sweep-cut)), calc(100% - var(--pbk-sweep-front))) 0 0);
-}
-main .airbrush-heading-art.is-painting .airbrush-brush-layer { visibility: visible; }
-@supports (mask-image: linear-gradient(90deg, #000, transparent)) {
-  main .airbrush-heading-art.is-painting > picture:first-child {
-    clip-path: inset(0 calc(100% - var(--sweep-cut)) 0 0);
-    mask-image: linear-gradient(90deg, #000 0%, #000 calc(var(--pbk-sweep-front) - 1.25%), transparent calc(var(--pbk-sweep-front) + 1%));
-  }
-}
-/* Catalog: preserve the approved wider artwork placement while using the
-   same license-plate face and title treatment as the form pages. */
+/* Keep the full composition proportional on very large monitors rather than
+   stretching the vehicle. The clean showroom fills the extra side margins. */
 main .airbrush-page-heading--catalog.catalog-heading {
   width: var(--catalog-rail);
   max-width: 1600px;
   margin: 1.2rem auto .5rem;
-  padding: clamp(1.1rem, 1.55vw, 1.45rem) clamp(1rem, 2.8vw, 2.2rem);
-  min-height: unset;
+  min-height: 0;
 }
 main .airbrush-page-heading--catalog .airbrush-heading-inner {
+  width: 100%;
   max-width: 100%;
   margin-inline: auto;
 }
@@ -4743,96 +4687,48 @@ main .airbrush-page-heading--catalog .airbrush-heading-title {
   font-size: clamp(2.6rem, 5.25vw, 4.95rem);
 }
 main .airbrush-page-heading--catalog .airbrush-heading-art {
-  /* The car itself is centered beneath the title (its center is at 30%
-     of the artwork width). Keep space for the extended flames and brush. */
-  --sweep-start: 59.5%;
-  --sweep-end: 80.5%;
-  --sweep-cut: 80.5%;
-  --sweep-nozzle-y: 42%;
-  --ground-contact: 75%;
-  --ground-fade: 85%;
-  --front-tire-x: 21.8%;
-  --front-tire-y: 74%;
-  --front-contact-y: 83.5%;
-  --rear-tire-x: 49%;
-  --rear-tire-y: 69%;
-  --rear-contact-y: 76%;
-  --chassis-contact-y: 81%;
-  width: min(69%, 940px);
-  margin-inline: auto;
-  translate: 20% 0;
+  max-width: 1250px;
 }
-main .airbrush-page-heading--catalog .airbrush-heading-art img {
-  aspect-ratio: 1800 / 393;
+@media (min-width: 1330px) {
+  main .airbrush-page-heading--catalog .airbrush-heading-art {
+    mask-image: linear-gradient(to bottom,transparent,#000 16%), linear-gradient(to right,transparent,#000 8%,#000 94%,transparent);
+    mask-composite: intersect;
+  }
 }
 @media (max-width: 700px) {
-  main .airbrush-page-heading { margin-bottom: .75rem; padding: .95rem .45rem .8rem; border-width: 4px; }
-  main .airbrush-page-heading .airbrush-heading-title { font-size: clamp(1.75rem, 8.2vw, 3.25rem); padding-bottom: .12em; -webkit-text-stroke: .55px #201a15; text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ef792b, 4px 4px 0 #ac4415, 5px 5px 2px #160f0bb0; }
-  main .airbrush-heading-art {
-    --sweep-start: 73%;
-    --sweep-end: 79.8%;
-    --sweep-cut: 79.8%;
-    --sweep-nozzle-y: 46%;
-    --ground-contact: 78%;
-    --ground-fade: 87%;
-    --front-tire-x: 29%;
-    --front-tire-y: 79%;
-    --front-contact-y: 88%;
-    --rear-tire-x: 60.5%;
-    --rear-tire-y: 71.5%;
-    --rear-contact-y: 80%;
-    --chassis-contact-y: 85%;
-    width: min(78%, 550px);
-    margin-top: .05rem;
-    translate: 12.5% 0;
+  main .airbrush-page-heading { padding: .65rem 0 0; border-width: 4px; }
+  main .airbrush-page-heading .airbrush-heading-title {
+    font-size: clamp(1.75rem, 8vw, 3.25rem);
+    -webkit-text-stroke: .55px #201a15;
+    text-shadow: 1px 1px 0 #17130f, 2px 2px 0 #ffb477, 3px 3px 0 #ef792b, 4px 4px 0 #ac4415, 5px 5px 2px #160f0bb0;
   }
-  main .airbrush-heading-art img { aspect-ratio: 1080 / 236; }
-  main .airbrush-page-heading--catalog.catalog-heading { margin-top: .8rem; padding: 1rem .7rem .8rem; }
-  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(2.15rem, 8.6vw, 3.15rem); }
+  main .airbrush-page-heading--catalog.catalog-heading { margin-top: .8rem; }
+  main .airbrush-page-heading--catalog .airbrush-heading-title { font-size: clamp(1.95rem, 8.1vw, 3.15rem); }
 }
-@media (max-width: 850px) {
-  main .airbrush-page-heading--catalog .airbrush-heading-art {
-    /* On phones and tablets the entire compact illustration is centered;
-       keeping the full airbrush visible is preferable to shifting off-screen. */
-    --sweep-start: 73%;
-    --sweep-end: 79.8%;
-    --sweep-cut: 79.8%;
-    --sweep-nozzle-y: 46%;
-    --ground-contact: 78%;
-    --ground-fade: 87%;
-    --front-tire-x: 29%;
-    --front-tire-y: 79%;
-    --front-contact-y: 88%;
-    --rear-tire-x: 60.5%;
-    --rear-tire-y: 71.5%;
-    --rear-contact-y: 80%;
-    --chassis-contact-y: 85%;
-    width: min(94%, 550px);
-    margin-inline: auto;
-    translate: none;
-  }
-  main .airbrush-page-heading--catalog .airbrush-heading-art img { aspect-ratio: 1080 / 236; }
-}
-@media (prefers-reduced-motion: reduce) {
-  main .airbrush-heading-art.is-preparing > picture:first-child,
-  main .airbrush-heading-art.is-painting > picture:first-child {
-    visibility: visible; clip-path: none; mask-image: none;
-  }
-  main .airbrush-heading-art .airbrush-brush-layer,
-  main .airbrush-heading-art.is-painting .airbrush-brush-layer,
-  main .airbrush-heading-art .airbrush-heading-mist { visibility: hidden; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  main .airbrush-heading-art.is-option-b-painting .option-b-finished { mask-image: none; }
+  main .airbrush-heading-art .option-b-moving-brush,
+  main .airbrush-heading-art .airbrush-heading-mist { display: none; }
 }
 @media (forced-colors: active) {
-  main .airbrush-page-heading .airbrush-heading-title,
-  main .airbrush-page-heading--catalog .airbrush-heading-title { background: none; color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
-  main .airbrush-page-heading,
-  main .airbrush-page-heading--catalog.catalog-heading { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
-  main .airbrush-page-heading::before,
-  main .airbrush-heading-art::before { display: none; }
-  main .airbrush-heading-art > picture:first-child > img { mask-image: none; }
-  main .airbrush-heading-art.is-preparing > picture:first-child,
-  main .airbrush-heading-art.is-painting > picture:first-child { visibility: visible; mask-image: none; clip-path: none; }
-  main .airbrush-heading-art .airbrush-brush-layer,
-  main .airbrush-heading-art.is-painting .airbrush-brush-layer,
-  main .airbrush-heading-mist { visibility: hidden; }
+  main .airbrush-page-heading { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  main .airbrush-page-heading::before { display: none; }
+  main .airbrush-page-heading .airbrush-heading-title { color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; }
+  main .airbrush-heading-art { display: none; }
 }
+
+/* Login presents one action at a time. Explicit hidden rules override the
+   site's form flex styles and avoid displaying either form during loading. */
+.login-card [hidden] { display: none !important; }
+body .login-card { min-height: 0; }
+.login-card .auth-status { margin: 0; }
+.login-card .auth-error { margin: 0; padding: .7rem .85rem; color: #791e15; background: #f9e8df; border-left: 3px solid #9e3825; }
+.login-card #loginForm { margin: 0; }
+.login-card #loginSubmitBtn, .login-card #logoutBtn, .login-card #authRetryBtn { width: 100%; }
+.login-card #authRetryBtn { margin-top: .8rem; }
+.login-card .account-panel { display: grid; gap: .75rem; }
+.login-card .account-label { color: #544c43; margin: 0; font-family: var(--pit-display); text-transform: uppercase; font-size: 1rem; }
+.login-card .account-email { margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 700; overflow-wrap: anywhere; }
+.login-card .account-panel .inventory-help-text { margin: 0; }
+.login-card .account-panel #logoutBtn { margin-top: .4rem; }
+.login-card button:disabled { cursor: wait; opacity: .7; }
