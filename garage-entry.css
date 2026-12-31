@@ -1,0 +1,124 @@
+/* Garage entrance: the sectional door covers the viewport below the fixed
+   navigation, including the Garage introduction. The navigation is always
+   visible and the mask is removed from layout when the opening ends. */
+.garage-entry-mask {
+  --entry-steel: url("images/brushed-steel.webp");
+  position: fixed;
+  z-index: 99;
+  inset: var(--entry-top, 100vh) 0 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+}
+.garage-entry-mask[hidden] { display: none !important; }
+.garage-entry-door {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  background: #65615c;
+  box-shadow: 0 14px 28px rgba(0,0,0,.64),0 3px 7px #100f0e;
+}
+.garage-entry-slat {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  background:
+    linear-gradient(180deg, #fffdf133 0%, #05050400 9%, #ffffff0d 37%, #0807052b 85%, #0a0908b0 99%),
+    var(--entry-steel) center center / 100% 300px no-repeat;
+  border-top: 1px solid #ded8cd8c;
+  border-bottom: 3px solid #292725;
+  box-shadow: inset 0 2px 2px #ffffff27, inset 0 -3px 3px #1d1a1880;
+}
+.garage-entry-slat::before {
+  content: "";
+  position: absolute;
+  inset: 13% clamp(11px, 2.1vw, 37px) 16%;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg,#08070526,#ffffff0b 18%,#fffef00b 72%,#ffffff12 98%);
+  border: 1px solid #2d2b2788;
+  border-top-color: #252421bf;
+  border-bottom-color: #d8d2c595;
+  box-shadow: inset 0 1px 3px #19181680, inset 0 -1px 1px #fff8e63b;
+}
+.garage-entry-slat::after {
+  content: "";
+  position: absolute;
+  inset: 5px 8px 5px;
+  border-left: 1px solid #f0e7d32a;
+  border-right: 1px solid #100f0e50;
+}
+.garage-entry-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,#0d0c0b63 0%,#312e2933 5%,transparent 23%,#fff3d71e 47%,transparent 67%,#0c0b0b48 100%);
+  mix-blend-mode: multiply;
+}
+.garage-entry-door::after {
+  content: "";
+  position: absolute;
+  height: 11px;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(180deg,#141311 0 2px,#48443c 2px 3px,#252320 3px 4px);
+  border-top: 1px solid #c1b7a3;
+  box-shadow: 0 4px 8px #100e0d;
+}
+.garage-entry-handle {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(20px,3vh,32px);
+  width: clamp(74px,7vw,116px);
+  height: clamp(24px,2.6vw,36px);
+  transform: translateX(-50%);
+  border: 2px solid #65615a;
+  border-bottom-color: #35322e;
+  border-radius: 4px;
+  background: linear-gradient(#b3ada3,#6d6860);
+  box-shadow: 0 1px 2px #0008, inset 0 1px #fef2da70;
+}
+.garage-entry-handle::before {
+  content: "";
+  position: absolute;
+  inset: 7px 11px 6px;
+  border: 1px solid #1b1a18;
+  border-radius: 4px;
+  background: linear-gradient(#1e1c1a 0%,#46433d 60%,#b0a79a 61%,#a2998d 90%,#605b52);
+  box-shadow: inset 0 2px 3px #0909089a,0 1px #d7cbbc8a;
+}
+.garage-entry-handle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 5px 50%,#373430 0 1px,#e0d5bf 1px 2px,transparent 2.5px),
+              radial-gradient(circle at calc(100% - 5px) 50%,#373430 0 1px,#e0d5bf 1px 2px,transparent 2.5px);
+}
+.garage-entry-rail {
+  position: absolute;
+  top: 0; bottom: 0;
+  z-index: 4;
+  width: clamp(6px, .9vw, 15px);
+  background:
+    linear-gradient(90deg,#201e1b,#9c9589 24%,#57534c 38%,#211f1d 50%,#81796c 69%,#302d28 90%);
+  box-shadow: 2px 0 5px #0e0c0b7f;
+  opacity: .9;
+}
+.garage-entry-rail.left { left: 0; }
+.garage-entry-rail.right { right: 0; transform: scaleX(-1); }
+.garage-entry-lintel {
+  position: absolute;
+  z-index: 5;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(#39352f,#9e9688 35%,#37332e 50%,#11100f);
+  box-shadow: 0 3px 8px #09080788;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .garage-entry-mask { display: none !important; } }
