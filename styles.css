@@ -4575,21 +4575,6 @@ main .airbrush-page-heading {
   border-radius: clamp(9px, 1vw, 14px);
   box-shadow: 0 4px 9px #140f0c65, inset 0 0 0 1px #211e1a, inset 0 0 0 2px #c9beb178, inset 0 0 0 3px #272320, inset 0 3px 8px #100d0960;
 }
-/* Small recessed mounting slots finish the metal plate without competing with
-   the title or covering the airbrushed artwork. */
-main .airbrush-page-heading::before,
-main .airbrush-page-heading::after {
-  content: "";
-  position: absolute;
-  inset-inline: clamp(12px, 1.9vw, 25px);
-  height: 7px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at center, #161411 0 48%, #655e53 54%, #c8bfb17d 68%, transparent 74%) left center / 19px 7px no-repeat,
-    radial-gradient(ellipse at center, #161411 0 48%, #655e53 54%, #c8bfb17d 68%, transparent 74%) right center / 19px 7px no-repeat;
-}
-main .airbrush-page-heading::before { top: 7px; }
-main .airbrush-page-heading::after { bottom: 7px; }
 /* Avoid a second burnt-orange strip immediately above the new plate. Other
    card edges and all secondary headings retain their existing trim. */
 main :is(.recipe-detail-card,.inventory-card,.form-card,.meal-plan-card,.grocery-list-card):has(> .airbrush-page-heading) {
@@ -4751,8 +4736,6 @@ main .airbrush-page-heading--catalog .airbrush-heading-art img {
   main .airbrush-page-heading--catalog .airbrush-heading-title { background: none; color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
   main .airbrush-page-heading,
   main .airbrush-page-heading--catalog.catalog-heading { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
-  main .airbrush-page-heading::before,
-  main .airbrush-page-heading::after { display: none; }
   main .airbrush-heading-art.is-preparing > picture:first-child,
   main .airbrush-heading-art.is-painting > picture:first-child { visibility: visible; mask-image: none; clip-path: none; }
   main .airbrush-heading-art .airbrush-brush-layer,
