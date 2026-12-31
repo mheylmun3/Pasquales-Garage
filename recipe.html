@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Recipe Details | Pasquale's Bitchin' Kitchen</title>
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
   
   
   <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=19">
@@ -21,7 +21,17 @@
   <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">All Recipes</a><a href="add-recipe.html">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
 </header>
 
-  <main class="recipe-page">
+  <main class="recipe-page page-with-standalone-heading">
+    <div class="airbrush-page-heading">
+      <h2 id="recipeTitle" class="airbrush-heading-title">Loading...</h2>
+      <div class="airbrush-heading-art" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="images/headings/charger-airbrush-compact.webp" width="1080" height="236">
+          <img src="images/headings/charger-airbrush-wide.webp" width="1600" height="413" alt="" decoding="async" fetchpriority="high">
+        </picture>
+        <span class="airbrush-heading-mist"></span>
+      </div>
+    </div>
     <section class="recipe-detail-card">
 
       <div class="recipe-page-actions">
@@ -29,16 +39,6 @@
       <a id="editRecipeLink" href="#" data-requires-auth="true" hidden>Edit Recipe</a>
       </div>
 
-      <div class="airbrush-page-heading">
-        <h2 id="recipeTitle" class="airbrush-heading-title">Loading...</h2>
-        <div class="airbrush-heading-art" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 700px)" srcset="images/headings/charger-airbrush-compact.webp" width="1080" height="236">
-            <img src="images/headings/charger-airbrush-wide.webp" width="1600" height="413" alt="" decoding="async" fetchpriority="high">
-          </picture>
-          <span class="airbrush-heading-mist"></span>
-        </div>
-      </div>
       <p id="recipeServings"></p>
       <img id="recipeImageDisplay" alt="Recipe image" style="display: none; max-width: 320px; width: 100%; border-radius: 20px; margin-bottom: 1rem;" />
 
@@ -68,7 +68,7 @@
   <script src="supabase-client.js?v=28"></script>
   <script src="supabase-db.js?v=28"></script>
   <script src="auth-guard.js?v=28"></script>
-  <script src="recipe.js?v=29"></script>
+  <script src="recipe.js?v=30"></script>
   
   
   <script src="nav-menu.js"></script>

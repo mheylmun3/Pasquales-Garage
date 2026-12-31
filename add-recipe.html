@@ -9,7 +9,7 @@
 
   <title>Add Recipe | Pasquale's Bitchin' Kitchen</title>
 
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 
   
 
@@ -29,18 +29,18 @@
   <div class="mobile-nav" id="mobileNav"><a href="all-recipes.html">All Recipes</a><a href="add-recipe.html" aria-current="page">Add Recipe</a><a href="ingredients.html">Ingredients</a><a href="meal-plan.html">Meal Plan</a><a href="inventory.html">Inventory</a><a href="grocery-list.html">Grocery List</a><a href="garage.html">The Garage</a><a href="login.html">Login</a></div>
 </header>
 
-  <main class="form-page">
-    <section class="form-card">
-      <div class="airbrush-page-heading">
-        <h2 class="airbrush-heading-title">Add a New Recipe</h2>
-        <div class="airbrush-heading-art" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 700px)" srcset="images/headings/charger-airbrush-compact.webp" width="1080" height="236">
-            <img src="images/headings/charger-airbrush-wide.webp" width="1600" height="413" alt="" decoding="async" fetchpriority="high">
-          </picture>
-          <span class="airbrush-heading-mist"></span>
-        </div>
+  <main class="form-page page-with-standalone-heading">
+    <div class="airbrush-page-heading">
+      <h2 class="airbrush-heading-title">Add a New Recipe</h2>
+      <div class="airbrush-heading-art" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="images/headings/charger-airbrush-compact.webp" width="1080" height="236">
+          <img src="images/headings/charger-airbrush-wide.webp" width="1600" height="413" alt="" decoding="async" fetchpriority="high">
+        </picture>
+        <span class="airbrush-heading-mist"></span>
       </div>
+    </div>
+    <section class="form-card">
       <p class="login-required-message" data-requires-guest="true" hidden><a href="login.html">Sign in</a> to add a recipe.</p>
 
       <form id="addRecipeForm" data-requires-auth="true" hidden>

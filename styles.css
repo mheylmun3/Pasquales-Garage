@@ -4556,8 +4556,8 @@ main .ingredient-list-header > .pit-heading-compact { flex:1 1 auto; min-width:0
   }
 }
 
-/* Main page titles: a rounded, stamped license-plate frame, brushed charcoal
-   steel, and warm ivory lettering with the approved orange offset.
+/* Main page titles: a rounded license-plate frame with the approved classic
+   showroom backdrop and warm ivory lettering with an orange offset.
    The racing speedline .pit-page-heading remains the subsection style. */
 main .airbrush-page-heading {
   position: relative;
@@ -4567,17 +4567,32 @@ main .airbrush-page-heading {
   text-align: center;
   color: #fff0d8;
   background:
-    linear-gradient(90deg, #15141160, #29272416 19%, #f3dfc70c 40%, #1a18172b 73%, #17151260) padding-box,
-    linear-gradient(180deg, #2a2724a0, #24221fc0) padding-box,
-    var(--steel-trim) center / 100% 130px padding-box,
+    linear-gradient(180deg, #15120f23 0%, #1916120d 57%, #15120f11 100%) padding-box,
+    url("images/headings/classic-showroom.webp") center bottom / cover no-repeat padding-box,
+    linear-gradient(#302c27,#39332b) padding-box,
     linear-gradient(175deg, #948c81 0%, #f0e5d3 9%, #776e64 34%, #ded4c4 61%, #7d7468 87%, #bab1a4 100%) border-box;
   border: 5px solid transparent;
   border-radius: clamp(9px, 1vw, 14px);
   box-shadow: 0 4px 9px #140f0c65, inset 0 0 0 1px #211e1a, inset 0 0 0 2px #c9beb178, inset 0 0 0 3px #272320, inset 0 3px 8px #100d0960;
 }
-/* Avoid a second burnt-orange strip immediately above the new plate. Other
-   card edges and all secondary headings retain their existing trim. */
-main :is(.recipe-detail-card,.inventory-card,.form-card,.meal-plan-card,.grocery-list-card):has(> .airbrush-page-heading) {
+/* The plate and the functional cream card are siblings on the same centered
+   rail. Keep the masonry/asphalt backdrop visible in the gap between them. */
+main.page-with-standalone-heading {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+main.page-with-standalone-heading > .airbrush-page-heading {
+  width: 100%;
+  max-width: var(--content-width);
+  flex: none;
+  margin: 0 0 clamp(.9rem, 1.4vw, 1.25rem);
+}
+main.page-with-standalone-heading > :is(.recipe-detail-card,.inventory-card,.form-card,.meal-plan-card,.grocery-list-card) {
+  flex: none;
+  width: 100%;
+  max-width: var(--content-width);
+  min-width: 0;
   border-top: 3px solid transparent;
 }
 main .airbrush-page-heading .airbrush-heading-title {

@@ -23,7 +23,7 @@ async function displayRecipe(recipe) {
     editRecipeLink.style.display = editor ? "" : "none";
   }
   const label = recipeOriginLabel(recipe);
-  if (label) { const origin = document.createElement("span"); origin.className = "recipe-origin"; origin.textContent = label; (recipeTitle.closest(".airbrush-page-heading") || recipeTitle).after(origin); }
+  if (label) { const origin = document.createElement("span"); origin.className = "recipe-origin"; origin.textContent = label; recipeServings.before(origin); }
   recipeServings.textContent = recipe.servings
     ? `Servings: ${recipe.servings}`
     : "";
