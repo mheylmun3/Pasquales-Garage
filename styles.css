@@ -4796,3 +4796,41 @@ body .login-card { min-height: 0; }
 .login-card .account-panel .inventory-help-text { margin: 0; }
 .login-card .account-panel #logoutBtn { margin-top: .4rem; }
 .login-card button:disabled { cursor: wait; opacity: .7; }
+
+/* Recipe detail: quick plan action is prominent beside the existing edit link. */
+.recipe-page-actions .recipe-plan-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-inline-start: auto;
+}
+.recipe-plan-actions[hidden],
+.recipe-plan-actions [hidden],
+#recipeMealPlanStatus[hidden] { display: none !important; }
+.recipe-page-actions :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .65rem .9rem;
+  text-align: center;
+  white-space: nowrap;
+}
+#recipeMealPlanStatus a {
+  color: #ffd0a4;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .recipe-page-actions .recipe-plan-actions {
+    margin-inline-start: 0;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 370px) {
+  .recipe-page-actions .recipe-plan-actions { width: 100%; }
+  .recipe-page-actions .recipe-plan-actions > :not([hidden]) { flex: 1 1 auto; }
+}
