@@ -11,7 +11,7 @@
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = reject;
-    img.src = "images/headings/option-b-layer-" + name + ".webp";
+    img.src = "images/headings/option-b-layer-" + name + ".webp" + (name === "car" || name === "flame" ? "?v=2" : "");
     if (img.decode) img.decode().then(() => resolve(img), reject);
     else if (img.complete && img.naturalWidth) resolve(img);
   });

@@ -4696,11 +4696,11 @@ main .airbrush-heading-art :is(.option-b-car,.option-b-flame,.option-b-moving-br
 }
 main .airbrush-heading-art .option-b-car {
   z-index: 0;
-  background-image: url("images/headings/option-b-layer-car.webp");
+  background-image: url("images/headings/option-b-layer-car.webp?v=2");
 }
 main .airbrush-heading-art .option-b-flame {
   z-index: 1;
-  background-image: url("images/headings/option-b-layer-flame.webp");
+  background-image: url("images/headings/option-b-layer-flame.webp?v=2");
 }
 main .airbrush-heading-art .option-b-moving-brush {
   z-index: 3;
@@ -4767,7 +4767,7 @@ main .airbrush-page-heading--catalog .airbrush-heading-art { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   main .airbrush-heading-art.is-option-b-painting .option-b-flame {
-    background-image: url("images/headings/option-b-layer-flame.webp");
+    background-image: url("images/headings/option-b-layer-flame.webp?v=2");
   }
   main .airbrush-heading-art .option-b-flame-canvas { display: none; }
   main .airbrush-heading-art .option-b-moving-brush { transform: none; }
