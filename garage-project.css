@@ -67,7 +67,7 @@ main.garage-project-page .project-section-heading {
 .garage-project-page .project-row {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: stretch;
+  align-items: center;
   gap: clamp(1.6rem, 4vw, 3.5rem);
 }
 
@@ -80,11 +80,11 @@ main.garage-project-page .project-section-heading {
   border-radius: 3px;
   box-shadow: 0 5px 14px #09080760;
 }
-/* Let the photo determine its own height. The adjacent copy can stretch
-   to the photo when shorter, but longer text must not enlarge this frame.
+/* Let each photo and its adjacent copy determine their own heights.
+   Center the shorter item vertically without enlarging either frame.
    Correct width/height attributes on each future image reserve its ratio. */
 .garage-project-page .project-photo {
-  align-self: start;
+  align-self: center;
   height: auto;
   background: transparent;
 }
@@ -97,7 +97,7 @@ main.garage-project-page .project-section-heading {
 
 .garage-project-page .project-copy {
   min-width: 0;
-  align-self: stretch;
+  align-self: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -141,7 +141,7 @@ main.garage-project-page .project-section-heading {
   width: min(100%, 330px);
   height: auto;
   justify-self: center;
-  align-self: start;
+  align-self: center;
   background: transparent;
 }
 .garage-project-page .project-video {
