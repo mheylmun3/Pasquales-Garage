@@ -4951,8 +4951,8 @@ body .login-card { min-height: 0; }
 }
 
 /* Approved AC1: centered tapered pinstripes, orange side borders and the
-   enlarged checkered racing trim. The original animated catalog heading and
-   separate Garage introduction retain their own markup and styles. */
+   enlarged checkered racing trim. The catalog shares these same pinstripes;
+   the separate Garage introduction retains its own markup and styles. */
 main.page-with-standalone-heading > .pinstripe-page-heading {
   --pin-edge: 7px;
   --pin-checker: 15px;
@@ -5109,5 +5109,47 @@ main .pinstripe-title-rail--right { transform: scaleX(-1); }
     padding: 10px 8px;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+/* Recipe Garage: use the same AC1 title plate as the other pages,
+   aligned with the existing catalog controls. */
+main.all-recipes-page.page-with-standalone-heading > .catalog-heading.pinstripe-page-heading {
+  width: var(--catalog-rail);
+  max-width: 1600px;
+  margin: 1.2rem auto .5rem;
+}
+@media (max-width: 700px) {
+  main.all-recipes-page.page-with-standalone-heading > .catalog-heading.pinstripe-page-heading {
+    margin-top: .8rem;
+  }
+}
+
+/* Keep four stable drawer columns on desktop even when filters return
+   fewer than four recipes. Scale the labels and drawer padding slightly
+   so long names remain readable in Recipe Garage and Shop Favorites.
+   Leave the existing tablet and phone layouts alone. */
+@media (min-width: 1021px) {
+  .all-recipes-page .recipe-grid,
+  .home-page .featured-recipes .recipe-card-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.8rem, 1.25vw, 1.1rem);
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+  .all-recipes-page .recipe-drawer .recipe-card.drawer-photo-card,
+  .home-page .featured-recipes .recipe-drawer .recipe-card.drawer-photo-card {
+    gap: .65rem;
+    padding-inline: clamp(.65rem, .95vw, .95rem);
+    padding-bottom: .85rem;
+  }
+  .all-recipes-page .recipe-drawer .drawer-photo-card .drawer-card-labels,
+  .home-page .featured-recipes .recipe-drawer .drawer-photo-card .drawer-card-labels {
+    min-height: 4rem;
+    gap: .4rem;
+  }
+  .all-recipes-page .recipe-drawer .drawer-photo-card .drawer-card-labels h4,
+  .home-page .featured-recipes .recipe-drawer .drawer-photo-card .drawer-card-labels h4 {
+    font-size: clamp(1.04rem, 1.25vw, 1.35rem);
   }
 }
