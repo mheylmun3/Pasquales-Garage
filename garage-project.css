@@ -36,19 +36,18 @@ main.garage-page.garage-project-page {
 }
 .garage-project-page .pinstripe-title-rail { max-width: 27%; }
 
-/* The landscape image (4:3) and portrait video (4:5) have the
-   same displayed height when their columns have a 5:3 width ratio.
-   Let the shorter column end naturally instead of filling it with a panel. */
-.garage-project-page .project-grid {
+/* Two full-width editorial sections with matching headings. Inside each
+   row, the media and copy use the same column guides but opposite positions.
+   Neither row is stretched to fill the other. */
+.garage-project-page .project-sections {
   width: min(100%, var(--content-width));
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
-  align-items: start;
-  gap: clamp(2.25rem, 4.5vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.4rem, 5vw, 4.5rem);
   margin-top: clamp(.65rem, 1.5vw, 1.15rem);
 }
 
-.garage-project-page .project-panel {
+.garage-project-page .project-section {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -59,9 +58,17 @@ main.garage-project-page .project-section-heading {
   display: flex;
   align-items: center;
   min-height: 54px;
-  margin: 0 0 1rem;
-  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  width: 100%;
+  margin: 0 0 clamp(1.1rem, 2.2vw, 1.6rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
   line-height: 1.15;
+}
+
+.garage-project-page .project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 3.5rem);
 }
 
 .garage-project-page :is(.project-photo, .project-video-frame) {
@@ -73,7 +80,6 @@ main.garage-project-page .project-section-heading {
   border-radius: 3px;
   box-shadow: 0 5px 14px #09080760;
 }
-
 .garage-project-page .project-photo {
   aspect-ratio: 4 / 3;
 }
@@ -85,23 +91,42 @@ main.garage-project-page .project-section-heading {
 }
 
 .garage-project-page .project-copy {
-  padding: 1.45rem .1rem 0;
+  min-width: 0;
   text-shadow: 0 1px 3px #0b0907;
 }
 .garage-project-page .project-copy .shop-kicker { color: #ffa772; }
 .garage-project-page .project-copy p {
-  margin: .65rem 0 .85rem;
+  margin: 0 0 1rem;
   color: #fff0da;
-  font-size: clamp(.96rem, 1.2vw, 1.07rem);
+  font-size: clamp(.96rem, 1.18vw, 1.07rem);
+  line-height: 1.65;
   max-width: 62ch;
+}
+.garage-project-page .project-copy .shop-kicker + p {
+  margin-top: .7rem;
 }
 .garage-project-page .project-copy .photo-link {
   display: inline-block;
-  margin-top: .2rem;
+  margin: 0 0 .6rem;
 }
+.garage-project-page .project-copy p.project-sources {
+  font-size: .78rem;
+  line-height: 1.5;
+  color: #ddcbb7;
+  margin: .3rem 0 0;
+}
+.garage-project-page .project-sources a {
+  color: #ffbc8d;
+  text-decoration: underline;
+  text-underline-offset: .13em;
+}
+.garage-project-page .project-sources a:hover { color: #fff1dc; }
+.garage-project-page .project-video-row .project-copy p { margin: 0; }
 
 .garage-project-page .project-video-frame {
   aspect-ratio: 4 / 5;
+  width: min(100%, 420px);
+  justify-self: end;
 }
 .garage-project-page .project-video {
   display: block;
@@ -116,22 +141,18 @@ main.garage-project-page .project-section-heading {
   color: #ffbd91;
 }
 
-@media (max-width: 960px) {
-  .garage-project-page .project-grid {
-    max-width: 680px;
+@media (max-width: 800px) {
+  .garage-project-page .project-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.6rem;
+    gap: 1.25rem;
   }
-  .garage-project-page .project-video-panel {
-    width: min(100%, 440px);
+  .garage-project-page .project-video-frame {
+    width: min(100%, 420px);
     justify-self: center;
   }
 }
 @media (max-width: 420px) {
   main.garage-project-page .project-section-heading {
-    margin-bottom: .8rem;
-  }
-  .garage-project-page .project-copy {
-    padding-top: 1.15rem;
+    margin-bottom: .9rem;
   }
 }
