@@ -19,3 +19,44 @@ function appendRecipeCategory(parent, recipe) {
   label.textContent = recipeCategoryLabel(recipe.category);
   parent.append(label);
 }
+
+// A shared drawer layout for both the full catalog and Shop Favorites.
+// Reserve the same space whether a recipe has an uploaded photo or not.
+function buildRecipeDrawer(recipe, onClick, { featured = false } = {}) {
+  const card = document.createElement("a");
+  card.className = "recipe-card drawer-photo-card" + (featured ? " featured-recipe-card" : "");
+  card.href = `recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
+  card.addEventListener("click", onClick);
+
+  const photo = document.createElement("div");
+  photo.className = "drawer-photo-bay";
+  photo.setAttribute("aria-hidden", "true");
+  if (typeof recipe.image === "string" && recipe.image.trim()) {
+    const image = document.createElement("img");
+    image.className = "drawer-recipe-image";
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      image.remove();
+      photo.classList.remove("has-recipe-image");
+    }, { once: true });
+    image.addEventListener("load", () => photo.classList.add("has-recipe-image"), { once: true });
+    photo.append(image);
+    image.src = recipe.image;
+  }
+  const labels = document.createElement("div");
+  labels.className = "drawer-card-labels";
+  const title = document.createElement("h4");
+  title.textContent = recipe.name;
+  labels.append(title);
+  appendRecipeCategory(labels, recipe);
+  const origin = document.createElement("div");
+  origin.className = "drawer-origin-slot";
+  appendRecipeOrigin(origin, recipe);
+  card.append(photo, labels, origin);
+  const drawer = document.createElement("div");
+  drawer.className = "recipe-drawer";
+  drawer.append(card);
+  return drawer;
+}

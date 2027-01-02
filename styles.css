@@ -4834,3 +4834,224 @@ body .login-card { min-height: 0; }
   .recipe-page-actions .recipe-plan-actions { width: 100%; }
   .recipe-page-actions .recipe-plan-actions > :not([hidden]) { flex: 1 1 auto; }
 }
+
+/* Wider recipe drawers, with a recessed, photo-sized toolbox liner.
+   Keep the original enameled orange face, chrome pull and opening motion. */
+.recipe-grid,
+.category-recipe-grid,
+.featured-recipes .recipe-card-container {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.5vw, 1.25rem);
+  align-items: stretch;
+}
+.all-recipes-page .recipe-grid,
+.category-recipe-grid {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.recipe-drawer .recipe-card.drawer-photo-card {
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  justify-items: stretch;
+  align-items: stretch;
+  gap: .85rem;
+  padding: calc(var(--drawer-lip) + .5rem) clamp(.65rem, 1.1vw, 1.1rem) .95rem;
+  min-height: 0;
+}
+.recipe-drawer .drawer-photo-bay {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.95;
+  overflow: hidden;
+  border: 2px solid #24211d;
+  border-top-color: #38332e;
+  border-bottom-color: #8e7964;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 50% 25%, #74716a36, #0c0c0b55 85%),
+    repeating-linear-gradient(135deg,#282827 0 2px,#252524 2px 4px);
+  box-shadow:
+    0 1px 0 1px #ffbe7080,
+    0 -1px 0 1px #67351d86,
+    inset 0 2px 8px #050504c9;
+}
+.recipe-drawer .drawer-photo-bay::before {
+  /* A lightly stamped checkered center stripe when the drawer is empty. */
+  content: "";
+  position: absolute;
+  inset: 39% 0;
+  background: conic-gradient(#c2bdb51c 25%,#0808070c 0 50%,#c2bdb51c 0 75%,#0808070c 0) 0 0 / 30px 30px;
+  mask-image: linear-gradient(90deg,transparent 1%,#000 22%,#000 78%,transparent 99%);
+  pointer-events: none;
+}
+.recipe-drawer .drawer-photo-bay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 2px 6px #110c0970, inset 0 0 0 1px #cac0b137;
+  pointer-events: none;
+  z-index: 2;
+}
+.recipe-drawer .drawer-recipe-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  z-index: 1;
+}
+.recipe-drawer .drawer-photo-bay.has-recipe-image .drawer-recipe-image { opacity: 1; }
+.recipe-drawer .drawer-photo-card .drawer-card-labels {
+  align-self: center;
+  gap: .45rem;
+  padding: 0 .25rem;
+  min-height: 4.4rem;
+  justify-content: center;
+}
+.recipe-drawer .drawer-photo-card .drawer-card-labels h4 {
+  font-size: clamp(1.12rem, 1.65vw, 1.55rem);
+}
+.recipe-drawer .drawer-origin-slot {
+  min-height: 1.8rem;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.recipe-drawer .drawer-photo-card .drawer-origin-slot .recipe-origin { margin: 0; }
+.featured-recipes .recipe-card-container > .recipe-empty,
+.featured-recipes .recipe-card-container > p { grid-column: 1 / -1; }
+@media (max-width: 1020px) {
+  .recipe-grid,
+  .category-recipe-grid,
+  .featured-recipes .recipe-card-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .recipe-grid,
+  .category-recipe-grid,
+  .featured-recipes .recipe-card-container { grid-template-columns: minmax(0, 1fr); }
+  .recipe-drawer .recipe-card.drawer-photo-card {
+    gap: .65rem;
+    padding-inline: .7rem;
+    padding-bottom: .75rem;
+  }
+  .recipe-drawer .drawer-photo-card .drawer-card-labels { min-height: 3.8rem; }
+  .recipe-drawer .drawer-photo-card .drawer-card-labels h4 { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recipe-drawer .drawer-recipe-image { transition: none; }
+}
+
+/* Approved AC1: centered tapered pinstripes, orange side borders and the
+   enlarged checkered racing trim. The original animated catalog heading and
+   separate Garage introduction retain their own markup and styles. */
+main.page-with-standalone-heading > .pinstripe-page-heading {
+  --pin-edge: 7px;
+  --pin-checker: 15px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  flex: none;
+  width: 100%;
+  max-width: var(--content-width);
+  min-height: clamp(109px, 9.7vw, 134px);
+  margin: 0 0 clamp(.9rem, 1.4vw, 1.25rem);
+  padding: 14px clamp(12px, 2.1vw, 24px) calc(14px + var(--pin-checker) + 2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.3vw, 32px);
+  border-top: 1px solid #b9703f80;
+  border-bottom: 1px solid #b9703f80;
+  background:
+    linear-gradient(#f6af57,#e36d22) left top / var(--pin-edge) 100% no-repeat,
+    linear-gradient(#f6af57,#e36d22) right top / var(--pin-edge) 100% no-repeat,
+    linear-gradient(90deg,#19181695,#1b1a19de 48%,#19181695);
+}
+main .pinstripe-page-heading::after {
+  content: "";
+  position: absolute;
+  left: var(--pin-edge);
+  right: var(--pin-edge);
+  bottom: 0;
+  height: calc(var(--pin-checker) + 2px);
+  background: conic-gradient(#e7dcc9 25%,#25221f 0 50%,#e7dcc9 0 75%,#25221f 0)
+    0 0 / calc(2 * var(--pin-checker)) calc(2 * var(--pin-checker));
+  border-top: 2px solid #e1803a;
+  opacity: .95;
+  pointer-events: none;
+}
+main .pinstripe-page-heading .pinstripe-heading-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 76%;
+  margin: 0;
+  padding: 0;
+  color: #fff0d5;
+  font-family: var(--pit-display);
+  font-size: clamp(1.55rem, 5.2vw, 3.75rem);
+  font-size: clamp(1.55rem, 4.8cqw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -.2px;
+  line-height: 1.08;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 1px 2px #171412, 2px 3px #bc5f2a, 3px 4px #1a1513;
+}
+main .pinstripe-title-rail {
+  flex: 1 0 0;
+  position: relative;
+  min-width: 14px;
+  height: 19px;
+  pointer-events: none;
+}
+main .pinstripe-title-rail::before,
+main .pinstripe-title-rail::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 3px;
+  background: linear-gradient(to right,transparent,#e88232 40%,#ff9a41);
+  clip-path: polygon(0 43%,100% 0,100% 100%,0 57%);
+}
+main .pinstripe-title-rail::after {
+  top: 12px;
+  height: 2px;
+  background: linear-gradient(to right,transparent,#dd8039 50%,#e9c6a0);
+  clip-path: polygon(0 45%,100% 0,100% 100%,0 55%);
+}
+main .pinstripe-title-rail--right { transform: scaleX(-1); }
+@media (max-width:700px) {
+  main.page-with-standalone-heading > .pinstripe-page-heading {
+    --pin-edge: 5px;
+    --pin-checker: 11px;
+    min-height: 86px;
+    padding: 12px 10px calc(12px + var(--pin-checker) + 2px);
+    gap: 9px;
+  }
+  main .pinstripe-page-heading .pinstripe-heading-title {
+    font-size: clamp(1.2rem, 6.4cqw, 2.2rem);
+    max-width: 76%;
+  }
+  main .pinstripe-title-rail { min-width: 11px; }
+}
+@media (forced-colors: active) {
+  main.page-with-standalone-heading > .pinstripe-page-heading {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  main .pinstripe-page-heading .pinstripe-heading-title { color: CanvasText; text-shadow: none; }
+  main .pinstripe-page-heading::after,
+  main .pinstripe-title-rail { display: none; }
+  main .pinstripe-page-heading .pinstripe-heading-title { max-width: 100%; }
+}

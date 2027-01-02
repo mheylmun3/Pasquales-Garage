@@ -11,29 +11,7 @@ function getRecipeClicks(slug) {
 }
 
 function buildFeaturedCard(recipe) {
-  const card = document.createElement("a");
-  card.href = `recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
-  card.className = "recipe-card featured-recipe-card";
-
-  card.addEventListener("click", () => {
-    trackRecipeClick(recipe.slug);
-  });
-
-  if (recipe.image) {
-    const wrap = document.createElement("div"); wrap.className = "featured-image-wrap";
-    const img = document.createElement("img"); img.src = recipe.image; img.alt = recipe.name; img.className = "featured-recipe-image"; wrap.append(img); card.append(wrap);
-  }
-  const content = document.createElement("div"); content.className = "featured-card-content";
-  const labels = document.createElement("div"); labels.className = "drawer-card-labels";
-  const title = document.createElement("h4"); title.textContent = recipe.name; labels.append(title);
-  appendRecipeCategory(labels, recipe);
-  content.append(labels);
-  appendRecipeOrigin(content, recipe);
-  card.append(content);
-  const drawer = document.createElement("div");
-  drawer.className = "recipe-drawer";
-  drawer.append(card);
-  return drawer;
+  return buildRecipeDrawer(recipe, () => trackRecipeClick(recipe.slug), { featured: true });
 }
 
 async function loadFeaturedRecipes() {

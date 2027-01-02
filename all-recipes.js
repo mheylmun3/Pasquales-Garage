@@ -113,30 +113,7 @@ function sortRecipes(recipes, sortBy) {
 }
 
 function createRecipeCard(recipe) {
-  const card = document.createElement("a");
-
-  card.className = "recipe-card";
-  card.href =
-    `recipe.html?slug=${encodeURIComponent(recipe.slug)}`;
-
-  const title = document.createElement("h4");
-  title.textContent = recipe.name;
-
-  const labels = document.createElement("div");
-  labels.className = "drawer-card-labels";
-  labels.append(title);
-  appendRecipeCategory(labels, recipe);
-  card.append(labels);
-  appendRecipeOrigin(card, recipe);
-
-  card.addEventListener("click", () => {
-    trackRecipeClick(recipe.slug);
-  });
-
-  const drawer = document.createElement("div");
-  drawer.className = "recipe-drawer";
-  drawer.append(card);
-  return drawer;
+  return buildRecipeDrawer(recipe, () => trackRecipeClick(recipe.slug));
 }
 
 function displayRecipes() {
