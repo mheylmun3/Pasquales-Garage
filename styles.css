@@ -5056,3 +5056,58 @@ main .pinstripe-title-rail--right { transform: scaleX(-1); }
   main .pinstripe-title-rail { display: none; }
   main .pinstripe-page-heading .pinstripe-heading-title { max-width: 100%; }
 }
+
+/* Grocery checklist: equal left insets for guest and signed-in rows.
+   Text stays aligned even when a manual row has fewer details or extra actions. */
+.grocery-list-item .grocery-item-left {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.grocery-list-item .grocery-item-left > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.grocery-list-item .grocery-item-left input[type="checkbox"] {
+  flex: 0 0 auto;
+}
+.grocery-list-item .grocery-item-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .grocery-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-content: stretch;
+    gap: 12px;
+  }
+  .grocery-list-item .grocery-item-left {
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .grocery-list-item .grocery-item-left input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 4px 0 0;
+    transform: none;
+  }
+  .grocery-list-item .grocery-item-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+    gap: 8px;
+  }
+  .grocery-list-item .grocery-item-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
