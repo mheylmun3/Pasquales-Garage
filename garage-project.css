@@ -36,81 +36,77 @@ main.garage-page.garage-project-page {
 }
 .garage-project-page .pinstripe-title-rail { max-width: 27%; }
 
+/* The landscape image (4:3) and portrait video (4:5) have the
+   same displayed height when their columns have a 5:3 width ratio.
+   Let the shorter column end naturally instead of filling it with a panel. */
 .garage-project-page .project-grid {
   width: min(100%, var(--content-width));
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
   align-items: start;
-  gap: clamp(1rem, 2vw, 1.5rem);
+  gap: clamp(2.25rem, 4.5vw, 3.75rem);
+  margin-top: clamp(.65rem, 1.5vw, 1.15rem);
 }
 
 .garage-project-page .project-panel {
-  position: relative;
   min-width: 0;
-  overflow: hidden;
   margin: 0;
-  border: 2px solid #79716a;
-  border-top: 4px solid #e87937;
-  border-radius: 3px;
-  background:
-    var(--garage-steel-face) padding-box,
-    var(--steel-trim) center / cover padding-box,
-    #302c28;
+  padding: 0;
   color: #f5ead7;
+}
+
+main.garage-project-page .project-section-heading {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  line-height: 1.15;
+}
+
+.garage-project-page :is(.project-photo, .project-video-frame) {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #10100f;
+  border: 2px solid #928272;
+  border-radius: 3px;
   box-shadow: 0 5px 14px #09080760;
 }
 
 .garage-project-page .project-photo {
-  display: block;
-  overflow: hidden;
-  border-bottom: 1px solid #9c9182;
+  aspect-ratio: 4 / 3;
 }
 .garage-project-page .project-photo img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 .garage-project-page .project-copy {
-  padding: clamp(1rem, 2.5vw, 1.7rem);
+  padding: 1.45rem .1rem 0;
+  text-shadow: 0 1px 3px #0b0907;
 }
 .garage-project-page .project-copy .shop-kicker { color: #ffa772; }
 .garage-project-page .project-copy p {
-  margin: .55rem 0 .8rem;
-  color: #f5ead7;
+  margin: .65rem 0 .85rem;
+  color: #fff0da;
   font-size: clamp(.96rem, 1.2vw, 1.07rem);
+  max-width: 62ch;
 }
-.garage-project-page .project-copy .photo-link { display: inline-block; margin-top: .2rem; }
-
-.garage-project-page .project-video-panel {
-  background: linear-gradient(155deg, #302b25, #191817 75%);
-  padding: clamp(.7rem, 1.25vw, 1rem);
-}
-
-.garage-project-page .project-video-panel h2 {
-  margin: 0 0 .75rem;
-  font-size: clamp(1.05rem, 1.75vw, 1.5rem);
-  line-height: 1.15;
+.garage-project-page .project-copy .photo-link {
+  display: inline-block;
+  margin-top: .2rem;
 }
 
 .garage-project-page .project-video-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  background: #10100f;
-  border: 1px solid #6f6559;
-  box-shadow: inset 0 0 0 2px #14110f;
-  padding: .35rem;
+  aspect-ratio: 4 / 5;
 }
-
 .garage-project-page .project-video {
   display: block;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  max-height: 550px;
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: 100%;
   background: #10100f;
   object-fit: contain;
 }
@@ -120,11 +116,22 @@ main.garage-page.garage-project-page {
   color: #ffbd91;
 }
 
-@media (max-width: 800px) {
-  .garage-project-page .project-grid { grid-template-columns: minmax(0, 1fr); }
-  .garage-project-page .project-video { max-height: 560px; }
+@media (max-width: 960px) {
+  .garage-project-page .project-grid {
+    max-width: 680px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.6rem;
+  }
+  .garage-project-page .project-video-panel {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
 }
 @media (max-width: 420px) {
-  .garage-project-page .project-video-panel { padding: .55rem; }
-  .garage-project-page .project-video-frame { padding: .2rem; }
+  main.garage-project-page .project-section-heading {
+    margin-bottom: .8rem;
+  }
+  .garage-project-page .project-copy {
+    padding-top: 1.15rem;
+  }
 }
