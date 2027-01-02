@@ -67,7 +67,7 @@ main.garage-project-page .project-section-heading {
 .garage-project-page .project-row {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: stretch;
   gap: clamp(1.6rem, 4vw, 3.5rem);
 }
 
@@ -92,14 +92,29 @@ main.garage-project-page .project-section-heading {
 
 .garage-project-page .project-copy {
   min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.1rem, 1.7vw, 1.4rem);
+  border: 2px solid #928272;
+  border-top: 3px solid #e87937;
+  border-radius: 3px;
+  background:
+    var(--garage-steel-face) padding-box,
+    var(--steel-trim) center / cover padding-box,
+    #302c28;
+  box-shadow: 0 5px 14px #09080760;
+  color: #fff0da;
   text-shadow: 0 1px 3px #0b0907;
 }
 .garage-project-page .project-copy .shop-kicker { color: #ffa772; }
 .garage-project-page .project-copy p {
-  margin: 0 0 1rem;
+  margin: 0 0 .8rem;
   color: #fff0da;
   font-size: clamp(.96rem, 1.18vw, 1.07rem);
-  line-height: 1.65;
+  line-height: 1.55;
   max-width: 62ch;
 }
 .garage-project-page .project-copy .shop-kicker + p {
@@ -109,24 +124,17 @@ main.garage-project-page .project-section-heading {
   display: inline-block;
   margin: 0 0 .6rem;
 }
-.garage-project-page .project-copy p.project-sources {
-  font-size: .78rem;
-  line-height: 1.5;
-  color: #ddcbb7;
-  margin: .3rem 0 0;
+/* The video description is intentionally shorter than its media. */
+.garage-project-page .project-video-row .project-copy {
+  align-self: center;
 }
-.garage-project-page .project-sources a {
-  color: #ffbc8d;
-  text-decoration: underline;
-  text-underline-offset: .13em;
-}
-.garage-project-page .project-sources a:hover { color: #fff1dc; }
 .garage-project-page .project-video-row .project-copy p { margin: 0; }
 
 .garage-project-page .project-video-frame {
   aspect-ratio: 4 / 5;
-  width: min(100%, 420px);
-  justify-self: end;
+  width: min(100%, 330px);
+  justify-self: center;
+  align-self: start;
 }
 .garage-project-page .project-video {
   display: block;
@@ -141,13 +149,14 @@ main.garage-project-page .project-section-heading {
   color: #ffbd91;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
   .garage-project-page .project-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
+  .garage-project-page .project-copy { padding: 1.25rem; }
   .garage-project-page .project-video-frame {
-    width: min(100%, 420px);
+    width: min(100%, 330px);
     justify-self: center;
   }
 }
