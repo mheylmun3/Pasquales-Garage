@@ -5177,3 +5177,31 @@ main .airbrush-page-heading--catalog .catalog-striped-title .pinstripe-title-rai
     font-size: clamp(1.04rem, 1.25vw, 1.35rem);
   }
 }
+
+/* Recipe Garage: the approved desktop banner is 90% of its former rail.
+   Scale the original artwork and title together, then drop the title row
+   below the large pendant lights. Preserve the phone/tablet layout,
+   original art layers, animation, and four-column recipe grid. */
+@media (min-width: 1021px) {
+  .all-recipes-page {
+    --recipe-garage-banner-width: calc(var(--catalog-rail) * .9);
+  }
+  main.all-recipes-page .airbrush-page-heading--catalog.catalog-heading,
+  .all-recipes-page .recipes-sort-bar {
+    width: var(--recipe-garage-banner-width);
+    max-width: 1440px;
+  }
+  main .airbrush-page-heading--catalog .catalog-striped-title {
+    font-size: clamp(1.45rem, 6.5vw, 4.455rem);
+    font-size: clamp(1.45rem, 7.2cqw, 4.455rem);
+    transform: translateY(clamp(12px, 2.6cqw, 37px));
+  }
+  main .airbrush-page-heading--catalog .catalog-striped-title .pinstripe-title-rail {
+    max-width: clamp(38px, 22cqw, 288px);
+  }
+}
+@media (forced-colors: active) {
+  main .airbrush-page-heading--catalog .catalog-striped-title {
+    transform: none;
+  }
+}
