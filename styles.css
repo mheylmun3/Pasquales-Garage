@@ -4984,8 +4984,9 @@ main .pinstripe-page-heading::after {
   right: var(--pin-edge);
   bottom: 0;
   height: calc(var(--pin-checker) + 2px);
-  background: conic-gradient(#e7dcc9 25%,#25221f 0 50%,#e7dcc9 0 75%,#25221f 0)
-    0 0 / calc(2 * var(--pin-checker)) calc(2 * var(--pin-checker));
+  background: repeating-linear-gradient(to right,
+    #25221f 0 var(--pin-checker),
+    #e7dcc9 var(--pin-checker) calc(2 * var(--pin-checker)));
   border-top: 2px solid #e1803a;
   opacity: .95;
   pointer-events: none;
